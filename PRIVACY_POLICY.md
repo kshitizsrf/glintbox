@@ -41,4 +41,4 @@ If this policy changes, the updated version will be published at this address wi
 
 ## Contact
 
-kshitizsrf@gmail.com
+bits4bytes.apps@gmail.com

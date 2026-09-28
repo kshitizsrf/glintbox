@@ -18,7 +18,11 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -219,9 +223,10 @@ fun FilterPill(
             )
             .clickable(role = Role.Tab, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, color = textColor, style = MaterialTheme.typography.labelLarge)
+        Text(text, color = textColor, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
         if (count != null) {
             Spacer(Modifier.width(6.dp))
             Text(
@@ -231,6 +236,19 @@ fun FilterPill(
             )
         }
     }
+}
+
+/** Keeps status-bar icons legible over scrolling content. Place last inside a full-screen Box. */
+@Composable
+fun BoxScope.StatusBarScrim() {
+    val bg = MaterialTheme.colorScheme.background
+    Box(
+        Modifier
+            .align(Alignment.TopCenter)
+            .fillMaxWidth()
+            .windowInsetsTopHeight(WindowInsets.statusBars)
+            .background(Brush.verticalGradient(listOf(bg.copy(alpha = 0.95f), bg.copy(alpha = 0.75f)))),
+    )
 }
 
 @Composable

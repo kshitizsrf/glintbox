@@ -55,6 +55,7 @@ import com.glintbox.app.R
 import com.glintbox.app.ui.MainViewModel
 import com.glintbox.app.ui.common.rememberFolderAccess
 import com.glintbox.app.ui.components.AuroraBackground
+import com.glintbox.app.ui.components.StatusBarScrim
 import com.glintbox.app.ui.theme.LocalGlint
 
 @Composable
@@ -83,6 +84,7 @@ fun HomeScreen(
                 else -> SettingsTab(vm, folderAccess, onOpenAbout, onOpenPrivacy)
             }
         }
+        StatusBarScrim()
         GlintNavBar(
             selected = tab,
             onSelect = { tab = it },

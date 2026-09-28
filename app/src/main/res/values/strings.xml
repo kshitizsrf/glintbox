@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Glintbox</string>
-    <string name="support_email" translatable="false">kshitizsrf@gmail.com</string>
+    <string name="support_email" translatable="false">bits4bytes.apps@gmail.com</string>
 
     <!-- Sources (nominative use only — Glintbox is not affiliated with these apps) -->
     <string name="source_whatsapp">WhatsApp</string>
@@ -84,6 +84,7 @@
     <string name="cd_selected">Selected</string>
 
     <!-- Viewer -->
+    <string name="just_now">Just now</string>
     <string name="viewer_position">%1$d of %2$d</string>
 
     <!-- Guides -->
@@ -146,7 +147,7 @@
     <string name="setting_amoled">Pure black</string>
     <string name="setting_amoled_desc">True black backgrounds for OLED screens</string>
     <string name="setting_amoled_desc_light">Applies when the dark theme is active</string>
-    <string name="setting_grid">Grid size</string>
+    <string name="setting_grid">Grid columns</string>
     <string name="setup_default_desc">Save to Internal storage/%1$s</string>
     <string name="allow_storage_desc">Needed to read statuses and write to your save folder</string>
     <string name="change_folder_desc">Pick any folder on your phone or SD card</string>
@@ -224,7 +225,7 @@
     <string name="privacy_changes_title">Changes</string>
     <string name="privacy_changes_body">If this policy changes, the updated version will be published in the app and on the store listing with a new date.</string>
     <string name="privacy_contact_title">Contact</string>
-    <string name="privacy_contact_body">Questions? Email kshitizsrf@gmail.com.</string>
+    <string name="privacy_contact_body">Questions? Email bits4bytes.apps@gmail.com.</string>
 
     <plurals name="selected_count">
         <item quantity="one">%1$d selected</item>
@@ -241,10 +242,6 @@
     <plurals name="delete_title">
         <item quantity="one">Delete this file?</item>
         <item quantity="other">Delete %1$d files?</item>
-    </plurals>
-    <plurals name="grid_columns">
-        <item quantity="one">%1$d column</item>
-        <item quantity="other">%1$d columns</item>
     </plurals>
     <plurals name="lifetime_saves">
         <item quantity="one">%1$d status saved so far</item>

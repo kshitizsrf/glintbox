@@ -158,7 +158,10 @@ fun StatusesTab(
                 }
             }
 
-            if (s.enabledSources.size > 1) {
+            val switchable = s.enabledSources
+                .filter { it == state.source || vm.isInstalled(it) }
+                .sortedBy { it.ordinal }
+            if (switchable.size > 1) {
                 item(key = "sources", span = { GridItemSpan(maxLineSpan) }) {
                     Row(
                         modifier = Modifier
@@ -167,7 +170,7 @@ fun StatusesTab(
                             .padding(vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        s.enabledSources.sortedBy { it.ordinal }.forEach { source ->
+                        switchable.forEach { source ->
                             FilterPill(
                                 text = stringResource(source.labelRes),
                                 selected = source == state.source,

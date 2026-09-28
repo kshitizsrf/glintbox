@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -180,7 +181,7 @@ fun SettingsTab(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     (2..4).forEach { n ->
-                        FilterPill(pluralStringResource(R.plurals.grid_columns, n, n), s.gridColumns == n, { vm.setGridColumns(n) })
+                        FilterPill(n.toString(), s.gridColumns == n, { vm.setGridColumns(n) }, modifier = Modifier.widthIn(min = 64.dp))
                     }
                 }
             }

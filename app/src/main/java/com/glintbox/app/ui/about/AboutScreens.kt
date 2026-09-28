@@ -32,6 +32,7 @@ import com.glintbox.app.ui.components.AuroraBackground
 import com.glintbox.app.ui.components.GlassCard
 import com.glintbox.app.ui.components.GlowIcon
 import com.glintbox.app.ui.components.GradientText
+import com.glintbox.app.ui.components.StatusBarScrim
 import com.glintbox.app.ui.home.CircleIconButton
 
 @Composable
@@ -64,6 +65,7 @@ private fun DocScreen(
             sections.forEach { (heading, body) -> DocSection(heading, body) }
             Spacer(Modifier.height(24.dp))
         }
+        StatusBarScrim()
     }
 }
 
