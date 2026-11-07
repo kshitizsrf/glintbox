@@ -1,6 +1,6 @@
 # Glintbox — Privacy Policy
 
-_Last updated: 24 September 2026_
+_Last updated: 1 November 2026_
 
 Glintbox ("the app") is a status keepsake app for Android. This policy explains how the app handles information.
 
@@ -23,9 +23,27 @@ All processing happens on your device. Files never leave your device unless you 
 
 You can revoke folder access at any time in Android Settings → Apps → Glintbox, or by uninstalling the app.
 
+## Recently deleted
+
+When you delete a saved status, Glintbox keeps a copy in its own private storage for 30 days so you can restore it. After 30 days, or when you choose "Delete forever", the copy is removed. Uninstalling the app removes it too.
+
+## Contacts
+
+"Save for a person" can open Android's contact picker. Glintbox reads only the name of the contact you pick, uses it as a folder name, and keeps a short list of recent names on your device. It does not have access to your contacts list.
+
 ## Optional auto-save
 
-If you turn on Auto-save, the app periodically copies new statuses from the granted folder to your save folder using Android's WorkManager. This runs entirely on the device.
+If you turn on Auto-save, the app periodically copies new statuses from the granted folder to your save folder using Android's WorkManager. This runs entirely on the device. If you also turn on "Notify me", the app shows a local notification saying how many statuses were saved.
+
+## Google Play features
+
+Glintbox uses Google Play's in-app review and in-app update libraries to show a rating prompt and update prompts. These prompts are run by the Google Play Store app on your device under [Google's Privacy Policy](https://policies.google.com/privacy). Glintbox itself does not send any data, and these libraries do not add internet access to the app.
+
+## Stickers and tips
+
+Stickers you make are stored in the app's private storage. When you tap "Add to WhatsApp", WhatsApp reads that sticker pack directly from Glintbox; nothing is uploaded by Glintbox. Background removal runs on your phone with Google ML Kit's built-in model.
+
+Optional tips are paid through Google Play. Glintbox never sees your payment details.
 
 ## Children
 

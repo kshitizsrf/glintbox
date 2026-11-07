@@ -17,6 +17,9 @@
         android:maxSdkVersion="29"
         tools:ignore="ScopedStorage" />
 
+    <!-- Optional "statuses auto-saved" notification; asked for only when the user turns it on. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Glintbox works fully offline. Make sure no library sneaks these in. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
@@ -54,6 +57,39 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Sticker packs for WhatsApp. Only WhatsApp (holder of com.whatsapp.sticker.READ) can read it. -->
+        <provider
+            android:name=".media.StickerProvider"
+            android:authorities="${applicationId}.stickers"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
+
+        <!-- Quick Settings tile: opens the Statuses tab. -->
+        <service
+            android:name=".system.StatusesTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_widget_statuses"
+            android:label="@string/tab_statuses"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Home-screen widget: Statuses / Saved shortcuts. -->
+        <receiver
+            android:name=".system.ShortcutsWidget"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_shortcuts_info" />
+        </receiver>
 
         <!-- Shares saved files with other apps on Android 8–10 (file:// URIs are not allowed). -->
         <provider

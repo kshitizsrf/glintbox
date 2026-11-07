@@ -7,16 +7,30 @@ A beautiful, private, offline status keeper for Android — built with Kotlin + 
 
 ## Features
 
-- Statuses tab: images / videos / all filters, per-source switcher (standard + Business), stats hero card, "save all new", pull-to-refresh
-- One-tap save on every tile, long-press multi-select → bulk save / share
-- Full-screen viewer: swipe pager, pinch & double-tap zoom, ExoPlayer video, GIF/animated WebP, "~Xh left" expiry chip, Save / Share / Repost
-- Saved gallery with filters, multi-select share/delete (with optional confirmation)
-- **Default save path `Internal storage/WhatsApp Statuses`** + **choose any folder** (phone or SD card) + reset to default
-- Optional background **auto-save** (WorkManager, ~30 min, battery/storage-aware, images-only option)
-- 6 handcrafted palettes (Aurora, Ember, Lagoon, Orchid, Jade, Midas), light/dark/system, pure-black AMOLED, Material You
-- Animated aurora backdrop, glass cards, floating pill nav bar, haptics, splash screen, themed icon, edge-to-edge, predictive back
-- Guided onboarding with a privacy/ownership notice, in-app About + Privacy policy
+- Statuses tab: photos / videos / all filters, app switcher (standard + Business), "save all new", pull-to-refresh, loading placeholders
+- One-tap save on every tile, long-press multi-select → bulk save / save for a person / share
+- **Save for a person**: saves into `<save folder>/<Name>/` (contact picker, no contacts permission); Saved tab filters by person
+- Full-screen viewer: swipe pager, swipe down to close, pinch & double-tap zoom, custom video controls, "Xh left" chip, Save / Share / Repost / Trim
+- **Trim video** to a clip (Media3 Transformer), then save or share it
+- Saved tab: grouped by day, favorites, newest/oldest sort, person filter
+- **Recently deleted**: deletes go to a private bin for 30 days and can be restored
+- **Default save path `Internal storage/WhatsApp Statuses`** + choose any folder (phone or SD card) + one-time tip to set it up
+- Optional background **auto-save** (WorkManager, ~30 min) with an optional "N statuses auto-saved" notification
+- "Message without saving number" (opens a wa.me link)
+- **Create tab**: text status maker, video splitter (15/30/60/90 s parts), sticker maker with on-device background removal (ML Kit) and WhatsApp sticker packs, photo collage, trim, fit photo to 9:16, video to audio
+- Fingerprint / screen-lock for the Saved tab; Storage screen (space used, duplicates, clean-up, ZIP export)
+- Optional "Support Glintbox" tips (Play Billing, consumable `support_small` / `support_medium` / `support_large`; nothing locked)
+- Home-screen widget (Statuses / Saved) and Quick Settings tile
+- English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Urdu (RTL); per-app language on Android 13+
+- Six accent colours or wallpaper colours, light/dark/auto, pure black
+- In-app review (after 3+ days and 3+ saves) and in-app updates (flexible; immediate for priority 4+ releases)
+- Startup profile (`app/src/main/baseline-prof.txt`), adaptive grid for tablets and foldables
 - No internet permission, no ads, no analytics
+
+### Performance testing
+
+`./gradlew installBenchmark` installs a release-speed build (`com.glintbox.app.bench`, signed with the debug key)
+next to the Play version. Use it for `adb shell dumpsys gfxinfo` and cold-start timing; debug builds are much slower.
 
 ## How storage works (and why — Play policy)
 
@@ -66,7 +80,7 @@ keyPassword=********
 
 ## Roadmap
 
-### v1.1 — Save by person
+### Done in v1.1 — Save by person
 Status files carry no sender info (WhatsApp keeps that in its private DB), so the user names the person themselves:
 - **"Save to…" option** (long-press Save, or a toggle in Settings for "Always ask"): a sheet asks for a name. It offers recent names, free-text input and the system contact picker (`ACTION_PICK`, so no `READ_CONTACTS` permission and no Data-safety change).
 - The file goes to **`<save folder>/<Name>/`**, e.g. `Internal storage/WhatsApp Statuses/Rahul/`. The subfolder is created through SAF `createDocument(MIME_TYPE_DIR)`, through `File.mkdirs()` on Android 8–10, or through `RELATIVE_PATH` in the MediaStore fallback. Names are sanitised (strip `/\:*?"<>|`, trim, max 64 chars).

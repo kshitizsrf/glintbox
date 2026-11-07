@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -42,6 +43,13 @@ class SettingsRepository(private val context: Context) {
         val AUTO_SAVE = booleanPreferencesKey("auto_save")
         val AUTO_SAVE_VIDEOS = booleanPreferencesKey("auto_save_videos")
         val TOTAL_SAVED = intPreferencesKey("total_saved")
+        val REVIEW_ASKED_AT = longPreferencesKey("review_asked_at")
+        val FAVORITES = stringSetPreferencesKey("favorites")
+        val RECENT_PEOPLE = stringPreferencesKey("recent_people")
+        val SAVED_OLDEST_FIRST = booleanPreferencesKey("saved_oldest_first")
+        val FOLDER_TIP_DISMISSED = booleanPreferencesKey("folder_tip_dismissed")
+        val AUTO_SAVE_NOTIFY = booleanPreferencesKey("auto_save_notify")
+        val LOCK_SAVED = booleanPreferencesKey("lock_saved")
         fun statusTree(source: WaSource) = stringPreferencesKey("status_tree_${source.name.lowercase()}")
     }
 
@@ -80,6 +88,13 @@ class SettingsRepository(private val context: Context) {
             autoSave = this[Keys.AUTO_SAVE] ?: false,
             autoSaveVideos = this[Keys.AUTO_SAVE_VIDEOS] ?: true,
             totalSaved = this[Keys.TOTAL_SAVED] ?: 0,
+            reviewAskedAt = this[Keys.REVIEW_ASKED_AT] ?: 0L,
+            favorites = this[Keys.FAVORITES].orEmpty(),
+            recentPeople = this[Keys.RECENT_PEOPLE]?.split(PEOPLE_SEPARATOR)?.filter { it.isNotBlank() }.orEmpty(),
+            savedOldestFirst = this[Keys.SAVED_OLDEST_FIRST] ?: false,
+            folderTipDismissed = this[Keys.FOLDER_TIP_DISMISSED] ?: false,
+            autoSaveNotify = this[Keys.AUTO_SAVE_NOTIFY] ?: false,
+            lockSaved = this[Keys.LOCK_SAVED] ?: false,
         )
     }
 
@@ -127,5 +142,36 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun addSaved(count: Int) = edit { prefs ->
         prefs[Keys.TOTAL_SAVED] = (prefs[Keys.TOTAL_SAVED] ?: 0) + count
+    }
+
+    suspend fun setReviewAskedAt(time: Long) = edit { it[Keys.REVIEW_ASKED_AT] = time }
+
+    suspend fun setFavorite(name: String, favorite: Boolean) = edit { prefs ->
+        val current = prefs[Keys.FAVORITES].orEmpty()
+        prefs[Keys.FAVORITES] = if (favorite) current + name else current - name
+    }
+
+    suspend fun removeFavorites(names: Collection<String>) = edit { prefs ->
+        prefs[Keys.FAVORITES] = prefs[Keys.FAVORITES].orEmpty() - names.toSet()
+    }
+
+    suspend fun rememberPerson(name: String) = edit { prefs ->
+        val current = prefs[Keys.RECENT_PEOPLE]?.split(PEOPLE_SEPARATOR).orEmpty()
+        prefs[Keys.RECENT_PEOPLE] = (listOf(name) + current.filterNot { it.equals(name, ignoreCase = true) })
+            .filter { it.isNotBlank() }
+            .take(MAX_RECENT_PEOPLE)
+            .joinToString(PEOPLE_SEPARATOR)
+    }
+
+    suspend fun setSavedOldestFirst(enabled: Boolean) = edit { it[Keys.SAVED_OLDEST_FIRST] = enabled }
+    suspend fun dismissFolderTip() = edit { it[Keys.FOLDER_TIP_DISMISSED] = true }
+    suspend fun setAutoSaveNotify(enabled: Boolean) = edit { it[Keys.AUTO_SAVE_NOTIFY] = enabled }
+    suspend fun setLockSaved(enabled: Boolean) = edit { it[Keys.LOCK_SAVED] = enabled }
+
+    private companion object {
+        const val MAX_RECENT_PEOPLE = 8
+
+        /** Names can't contain a newline (the dialog is single-line), so it safely separates them. */
+        const val PEOPLE_SEPARATOR = "\n"
     }
 }

@@ -46,6 +46,8 @@ data class StatusMedia(
     val modified: Long,
     /** Null for items in the saved gallery. */
     val source: WaSource?,
+    /** Saved items only: the person subfolder it was saved into, if any. */
+    val person: String? = null,
 ) {
     val id: String get() = uri.toString()
     val isVideo: Boolean get() = type == MediaType.VIDEO
@@ -79,6 +81,19 @@ data class AppSettings(
     val autoSave: Boolean = false,
     val autoSaveVideos: Boolean = true,
     val totalSaved: Int = 0,
+    /** When Glintbox last asked Play to show the in-app review sheet (epoch millis, 0 = never). */
+    val reviewAskedAt: Long = 0L,
+    /** File names the user starred in the Saved tab. */
+    val favorites: Set<String> = emptySet(),
+    /** Most recent first, for the "Save to person" sheet. */
+    val recentPeople: List<String> = emptyList(),
+    val savedOldestFirst: Boolean = false,
+    /** The "set up the WhatsApp Statuses folder" tip in the Saved tab was closed. */
+    val folderTipDismissed: Boolean = false,
+    /** Post a notification after auto-save copies something. */
+    val autoSaveNotify: Boolean = false,
+    /** Ask for fingerprint / screen lock before showing the Saved tab. */
+    val lockSaved: Boolean = false,
 )
 
 /** Where saved statuses are written. */

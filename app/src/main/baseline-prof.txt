@@ -1,0 +1,5 @@
+# Startup profile for Glintbox. ART compiles these ahead of time on install (Play, or ProfileInstaller
+# for sideloads), so the first screens don't run in the slow interpreter.
+# Compose, Coil, Media3 and other libraries ship their own profiles; these rules cover our code.
+HSPLcom/glintbox/app/**->**(**)**
+Lcom/glintbox/app/**;

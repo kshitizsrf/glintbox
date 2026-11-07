@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="storage_internal">फ़ोन स्टोरेज</string>
+    <string name="storage_sd">SD कार्ड</string>
+
+    <!-- Tabs -->
+    <string name="tab_statuses">स्टेटस</string>
+    <string name="tab_saved">सेव किए</string>
+    <string name="tab_settings">सेटिंग</string>
+
+    <!-- Statuses -->
+    <string name="all_caught_up">सभी स्टेटस सेव हो गए</string>
+    <string name="action_save_all">सभी सेव करें</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_images">फ़ोटो</string>
+    <string name="filter_videos">वीडियो</string>
+    <string name="badge_video">वीडियो</string>
+    <string name="respect_note">स्टेटस सिर्फ़ उसके मालिक की इजाज़त से सेव करें।</string>
+
+    <string name="access_title">%1$s के स्टेटस दिखाएँ</string>
+    <string name="access_message_saf">\"अनुमति दें\" दबाएँ, फिर \"इस फ़ोल्डर का इस्तेमाल करें\" दबाएँ। Glintbox सिर्फ़ स्टेटस देख सकता है।</string>
+    <string name="access_message_legacy">आपके फ़ोन के स्टेटस दिखाने के लिए Glintbox को अनुमति चाहिए।</string>
+    <string name="app_not_installed">%1$s इंस्टॉल नहीं है।</string>
+    <string name="empty_statuses_title">अभी कोई स्टेटस नहीं</string>
+    <string name="empty_statuses_message">%1$s में कुछ स्टेटस देखें, फिर यहाँ वापस आएँ।</string>
+    <string name="empty_filter_title">यहाँ कुछ नहीं है</string>
+
+    <!-- Saved -->
+    <string name="saved_title">सेव किए</string>
+    <string name="saved_in">%1$s में सेव</string>
+    <string name="empty_saved_title">अभी कुछ सेव नहीं किया</string>
+    <string name="empty_saved_message">किसी भी स्टेटस पर डाउनलोड बटन दबाकर उसे सेव करें।</string>
+
+    <!-- Actions -->
+    <string name="action_save">सेव करें</string>
+    <string name="state_saved">सेव हो गया</string>
+    <string name="action_share">शेयर</string>
+    <string name="action_repost">रीपोस्ट</string>
+    <string name="action_delete">डिलीट</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_back">पीछे</string>
+    <string name="action_change">बदलें</string>
+    <string name="action_refresh">रीफ़्रेश</string>
+    <string name="action_select_all">सभी चुनें</string>
+    <string name="action_clear_selection">चुनाव हटाएँ</string>
+    <string name="action_allow">अनुमति दें</string>
+    <string name="action_allow_storage">स्टोरेज की अनुमति दें</string>
+    <string name="action_open_app">%1$s खोलें</string>
+    <string name="action_choose_again">फ़ोल्डर फिर से चुनें</string>
+    <string name="action_open_picker">आगे बढ़ें</string>
+    <string name="action_not_now">अभी नहीं</string>
+    <string name="action_setup_default">\"WhatsApp Statuses\" फ़ोल्डर में सेव करें</string>
+    <string name="action_choose_other_folder">दूसरा फ़ोल्डर चुनें</string>
+    <string name="action_use_default">पहले वाला फ़ोल्डर इस्तेमाल करें</string>
+    <string name="action_next">आगे</string>
+    <string name="action_i_agree">ठीक है</string>
+    <string name="action_get_started">शुरू करें</string>
+    <string name="action_rate">Glintbox को रेटिंग दें</string>
+    <string name="action_share_app">Glintbox शेयर करें</string>
+    <string name="action_feedback">सुझाव भेजें</string>
+    <string name="action_restart">रीस्टार्ट</string>
+    <string name="action_play">चलाएँ</string>
+    <string name="action_pause">रोकें</string>
+    <string name="msg_saved_one">सेव हो गया</string>
+    <string name="day_today">आज</string>
+    <string name="day_yesterday">कल</string>
+    <string name="action_open_chat">चैट खोलें</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_image_status">फ़ोटो स्टेटस, %1$s</string>
+    <string name="cd_video_status">वीडियो स्टेटस, %1$s</string>
+    <string name="cd_saved">सेव हो गया</string>
+    <string name="cd_selected">चुना गया</string>
+
+    <!-- Viewer -->
+    <string name="just_now">अभी</string>
+    <string name="time_minutes">%1$d मि</string>
+    <string name="time_hours">%1$d घं</string>
+    <string name="viewer_position">%2$d में से %1$d</string>
+
+    <!-- Folder guides -->
+    <string name="guide_status_title">%1$s स्टेटस की अनुमति दें</string>
+    <string name="guide_status_step1">नीचे \"इस फ़ोल्डर का इस्तेमाल करें\" दबाएँ।</string>
+    <string name="guide_status_step2">\"अनुमति दें\" दबाएँ।</string>
+    <string name="guide_status_note">कोई दूसरा फ़ोल्डर न खोलें। Glintbox सिर्फ़ स्टेटस देख सकता है।</string>
+    <string name="guide_default_title">सेव फ़ोल्डर बनाएँ</string>
+    <string name="guide_default_step1">\"नया फ़ोल्डर\" दबाएँ और नाम \"%1$s\" रखें। अगर पहले से है तो यह छोड़ दें।</string>
+    <string name="guide_default_step2">फ़ोल्डर खोलें और \"इस फ़ोल्डर का इस्तेमाल करें\" दबाएँ।</string>
+    <string name="guide_default_step3">\"अनुमति दें\" दबाएँ।</string>
+
+    <!-- Messages -->
+    <string name="msg_saved_to">%1$s में सेव हो गया</string>
+    <string name="msg_saved_many">%1$d स्टेटस सेव हो गए</string>
+    <string name="msg_saved_partial">%1$d सेव हुए, %2$d नहीं हुए</string>
+    <string name="msg_already_saved">पहले से सेव है</string>
+    <string name="msg_save_failed">सेव नहीं हो पाया। सेटिंग में सेव फ़ोल्डर देखें।</string>
+    <string name="msg_deleted">\"हाल में डिलीट किए\" में भेज दिया</string>
+    <string name="msg_delete_failed">कुछ फ़ाइलें डिलीट नहीं हो पाईं</string>
+    <string name="msg_share_failed">शेयर करने के लिए कोई ऐप नहीं मिला</string>
+    <string name="msg_repost_failed">रीपोस्ट वाला ऐप नहीं मिला</string>
+    <string name="msg_access_granted">हो गया! स्टेटस आ रहे हैं…</string>
+    <string name="msg_access_failed">नहीं हो पाया। फिर से कोशिश करें।</string>
+    <string name="msg_wrong_status_folder">गलत फ़ोल्डर। कोई दूसरा फ़ोल्डर खोले बिना \"इस फ़ोल्डर का इस्तेमाल करें\" दबाएँ।</string>
+    <string name="msg_default_folder_ready">अब फ़ोन स्टोरेज/WhatsApp Statuses में सेव होगा</string>
+    <string name="msg_not_default_folder">आपके चुने फ़ोल्डर में सेव होगा</string>
+    <string name="msg_custom_folder_set">सेव फ़ोल्डर बदल गया</string>
+    <string name="msg_location_reset">फिर से पहले वाले फ़ोल्डर में सेव होगा</string>
+    <string name="msg_keep_one_source">कम से कम एक ऐप चालू रखें</string>
+    <string name="msg_auto_save_on">ऑटो-सेव चालू है</string>
+    <string name="msg_auto_save_off">ऑटो-सेव बंद है</string>
+    <string name="msg_no_picker">इस फ़ोन में फ़ोल्डर चुनने का विकल्प नहीं है</string>
+    <string name="update_ready">नया वर्ज़न तैयार है</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग</string>
+    <string name="section_saving">सेव करना</string>
+    <string name="section_apps">ऐप</string>
+    <string name="section_look">दिखावट</string>
+    <string name="section_more">और</string>
+    <string name="save_folder">सेव फ़ोल्डर</string>
+    <string name="setting_theme">थीम</string>
+    <string name="theme_system">ऑटो</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="setting_palette">रंग</string>
+    <string name="palette_violet">बैंगनी</string>
+    <string name="palette_blue">नीला</string>
+    <string name="palette_green">हरा</string>
+    <string name="palette_orange">नारंगी</string>
+    <string name="palette_pink">गुलाबी</string>
+    <string name="palette_amber">सुनहरा</string>
+    <string name="palette_wallpaper">वॉलपेपर से</string>
+    <string name="setting_amoled">पूरा काला</string>
+    <string name="setting_amoled_desc">कुछ स्क्रीन पर बैटरी बचाता है</string>
+    <string name="setup_default_desc">फ़ोन स्टोरेज/%1$s</string>
+    <string name="source_access_granted">अनुमति है</string>
+    <string name="source_access_needed">अनुमति देने के लिए दबाएँ</string>
+    <string name="source_not_installed">इंस्टॉल नहीं है</string>
+    <string name="source_hidden">छिपा है</string>
+    <string name="setting_auto_save">ऑटो-सेव</string>
+    <string name="setting_auto_save_desc">नए स्टेटस अपने आप सेव करें</string>
+    <string name="setting_auto_save_videos">वीडियो भी</string>
+    <string name="setting_auto_save_videos_desc">वीडियो ज़्यादा जगह लेते हैं</string>
+    <string name="share_via">इससे शेयर करें</string>
+    <string name="share_app_text">मैं Glintbox से स्टेटस सेव करता/करती हूँ। कोई ऐड नहीं, बिना इंटरनेट चलता है: %1$s</string>
+    <string name="version_label">वर्ज़न %1$s</string>
+
+    <!-- Message without saving number -->
+    <string name="direct_chat_title">नंबर सेव किए बिना मैसेज करें</string>
+    <string name="direct_chat_desc">देश कोड के साथ नंबर लिखें। चैट WhatsApp में खुलेगी।</string>
+    <string name="direct_chat_hint">फ़ोन नंबर</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">स्टेटस आसानी से सेव करें</string>
+    <string name="onboarding_tagline">पसंद आई फ़ोटो और वीडियो रखें, 24 घंटे बाद भी।</string>
+    <string name="feature_save">एक टैप में सेव</string>
+    <string name="feature_no_ads">कोई ऐड नहीं</string>
+    <string name="feature_private">बिना इंटरनेट चलता है। कुछ भी अपलोड नहीं होता।</string>
+    <string name="respect_title">शुरू करने से पहले</string>
+    <string name="respect_point_affiliation">Glintbox को WhatsApp या Meta ने नहीं बनाया है।</string>
+    <string name="respect_point_consent">स्टेटस सिर्फ़ मालिक की इजाज़त से सेव या शेयर करें।</string>
+    <string name="respect_point_local">Glintbox सिर्फ़ वही स्टेटस दिखाता है जो आप देख चुके हैं।</string>
+    <string name="read_privacy_policy">प्राइवेसी पॉलिसी पढ़ें</string>
+    <string name="onboarding_access_title">अनुमति दें</string>
+    <string name="onboarding_access_desc">स्टेटस दिखाने के लिए Glintbox को एक बार आपकी अनुमति चाहिए।</string>
+    <string name="onboarding_access_skip">यह बाद में भी कर सकते हैं।</string>
+
+    <!-- About -->
+    <string name="about_title">Glintbox के बारे में</string>
+    <string name="about_what_title">यह क्या करता है</string>
+    <string name="about_what_body">Glintbox आपके देखे हुए स्टेटस दिखाता है और उन्हें सेव, शेयर और रीपोस्ट करने देता है।</string>
+    <string name="about_how_title">यह कैसे काम करता है</string>
+    <string name="about_how_body">जब आप कोई स्टेटस देखते हैं, WhatsApp उसकी एक कॉपी लगभग 24 घंटे आपके फ़ोन में रखता है। Glintbox वही कॉपी पढ़ता है और आपके चुने हुए स्टेटस आपके सेव फ़ोल्डर में रख देता है।</string>
+    <string name="about_content_title">दूसरों का सम्मान करें</string>
+    <string name="about_content_body">स्टेटस उन्हें पोस्ट करने वालों के होते हैं। उनकी इजाज़त से ही सेव या शेयर करें। सेव किए स्टेटस के इस्तेमाल की ज़िम्मेदारी आपकी है।</string>
+    <string name="about_disclaimer_title">अस्वीकरण</string>
+    <string name="about_disclaimer_body">Glintbox एक स्वतंत्र ऐप है। इसका WhatsApp LLC या Meta Platforms, Inc. से कोई संबंध नहीं है और न ही उन्होंने इसका समर्थन किया है। \"WhatsApp\" अपने मालिक का ट्रेडमार्क है और यहाँ सिर्फ़ यह बताने के लिए लिखा है कि ऐप किसके साथ काम करता है।</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">प्राइवेसी पॉलिसी</string>
+    <string name="privacy_updated">आख़िरी बदलाव 1 नवंबर 2026</string>
+    <string name="privacy_summary_title">संक्षेप में</string>
+    <string name="privacy_summary_body">Glintbox कोई भी निजी जानकारी इकट्ठा, स्टोर, भेजता या बेचता नहीं है। इसमें इंटरनेट की अनुमति, ऐड, एनालिटिक्स या ट्रैकर नहीं हैं। आपकी सेटिंग सिर्फ़ आपके फ़ोन में रहती हैं और ऐप हटाने पर मिट जाती हैं।</string>
+    <string name="privacy_access_title">आपकी फ़ाइलें</string>
+    <string name="privacy_access_body">आपकी अनुमति से Glintbox आपके चुने फ़ोल्डर से स्टेटस पढ़ता है और आपके चुने स्टेटस को सेव फ़ोल्डर में कॉपी करता है। सब कुछ आपके फ़ोन पर ही होता है। फ़ाइलें तभी बाहर जाती हैं जब आप खुद शेयर करते हैं। डिलीट किए सेव 30 दिन तक ऐप के निजी स्टोरेज में रहते हैं ताकि आप उन्हें वापस ला सकें। \"व्यक्ति के लिए सेव\" सिर्फ़ आपके चुने कॉन्टैक्ट का नाम पढ़ता है।</string>
+    <string name="privacy_share_title">शेयर करना</string>
+    <string name="privacy_share_body">Glintbox किसी के साथ कुछ शेयर नहीं करता। जब आप शेयर या रीपोस्ट दबाते हैं, Android फ़ाइल को आपके चुने ऐप को दे देता है और उस ऐप की प्राइवेसी पॉलिसी लागू होती है।</string>
+    <string name="privacy_play_title">Google Play</string>
+    <string name="privacy_play_body">अपडेट और रेटिंग पूछने के लिए Glintbox, Google Play के अपने टूल इस्तेमाल करता है। ये Play Store ऐप के अंदर Google की प्राइवेसी पॉलिसी के तहत चलते हैं। Glintbox खुद कुछ नहीं भेजता।</string>
+    <string name="privacy_children_title">बच्चे</string>
+    <string name="privacy_children_body">Glintbox 13 साल से कम उम्र के बच्चों के लिए नहीं है और किसी की भी जानकारी इकट्ठा नहीं करता।</string>
+    <string name="privacy_changes_title">बदलाव</string>
+    <string name="privacy_changes_body">अगर यह पॉलिसी बदलती है, तो नया वर्ज़न नई तारीख के साथ ऐप और स्टोर पेज पर होगा।</string>
+    <string name="privacy_contact_title">संपर्क</string>
+    <string name="privacy_contact_body">कोई सवाल? bits4bytes.apps@gmail.com पर ईमेल करें।</string>
+
+    <string name="msg_saved_for">%1$s के लिए सेव हो गया</string>
+    <string name="msg_restored">%1$d वापस आ गए</string>
+    <string name="trash_title">हाल में डिलीट किए</string>
+    <string name="trash_desc">डिलीट किए स्टेटस यहाँ %1$d दिन रहते हैं, फिर हमेशा के लिए हट जाते हैं।</string>
+    <string name="trash_empty">हाल में कुछ डिलीट नहीं किया</string>
+    <string name="action_restore">वापस लाएँ</string>
+    <string name="action_delete_forever">हमेशा के लिए डिलीट</string>
+    <string name="delete_forever_message">इसे वापस नहीं लाया जा सकता।</string>
+    <string name="filter_favorites">पसंदीदा</string>
+    <string name="filter_everyone">सभी लोग</string>
+    <string name="empty_favorites_message">किसी सेव किए स्टेटस पर स्टार दबाकर उसे यहाँ जोड़ें।</string>
+    <string name="action_favorite">पसंदीदा में जोड़ें</string>
+    <string name="action_unfavorite">पसंदीदा से हटाएँ</string>
+    <string name="action_sort">क्रम</string>
+    <string name="sort_newest">नए पहले</string>
+    <string name="sort_oldest">पुराने पहले</string>
+    <string name="person_title">किसी व्यक्ति के लिए सेव करें</string>
+    <string name="person_desc">उनके नाम के फ़ोल्डर में सेव होगा, ताकि बाद में उनके स्टेटस आसानी से मिलें।</string>
+    <string name="person_hint">नाम</string>
+    <string name="action_pick_contact">कॉन्टैक्ट से चुनें</string>
+    <string name="folder_tip_title">अपने सेव सुरक्षित रखें</string>
+    <string name="folder_tip_body">WhatsApp Statuses फ़ोल्डर में सेव करें, ताकि Glintbox दोबारा इंस्टॉल करने पर भी आपके सेव बने रहें।</string>
+    <string name="action_set_up">सेट करें</string>
+    <string name="setting_auto_save_notify">मुझे बताएँ</string>
+    <string name="setting_auto_save_notify_desc">स्टेटस सेव होने पर सूचना दें</string>
+    <string name="notif_channel_auto_save">ऑटो-सेव</string>
+    <string name="notif_auto_saved_text">देखने के लिए दबाएँ</string>
+    <string name="action_trim">काटें</string>
+    <string name="trim_title">वीडियो काटें</string>
+    <string name="trim_range">%1$s – %2$s (%3$s)</string>
+    <string name="trimming">काटा जा रहा है…</string>
+    <string name="action_save_clip">क्लिप सेव करें</string>
+    <string name="msg_trim_failed">यह वीडियो काटा नहीं जा सका</string>
+    <string name="widget_description">एक टैप में स्टेटस या सेव किए खोलें</string>
+    <plurals name="selected_count">
+        <item quantity="one">%1$d चुना गया</item>
+        <item quantity="other">%1$d चुने गए</item>
+    </plurals>
+    <plurals name="new_statuses">
+        <item quantity="one">%1$d नया स्टेटस</item>
+        <item quantity="other">%1$d नए स्टेटस</item>
+    </plurals>
+    <plurals name="delete_message">
+        <item quantity="one">आप इसे 30 दिन तक \"हाल में डिलीट किए\" से वापस ला सकते हैं।</item>
+        <item quantity="other">आप इन्हें 30 दिन तक \"हाल में डिलीट किए\" से वापस ला सकते हैं।</item>
+    </plurals>
+    <plurals name="delete_title">
+        <item quantity="one">यह फ़ाइल डिलीट करें?</item>
+        <item quantity="other">%1$d फ़ाइलें डिलीट करें?</item>
+    </plurals>
+    <plurals name="lifetime_saves">
+        <item quantity="one">अब तक %1$d स्टेटस सेव किया</item>
+        <item quantity="other">अब तक %1$d स्टेटस सेव किए</item>
+    </plurals>
+    <plurals name="expires_in_hours">
+        <item quantity="one">%1$d घंटा बाकी</item>
+        <item quantity="other">%1$d घंटे बाकी</item>
+    </plurals>
+    <plurals name="delete_forever_title">
+        <item quantity="one">हमेशा के लिए डिलीट करें?</item>
+        <item quantity="other">%1$d हमेशा के लिए डिलीट करें?</item>
+    </plurals>
+    <plurals name="notif_auto_saved">
+        <item quantity="one">%1$d स्टेटस ऑटो-सेव हुआ</item>
+        <item quantity="other">%1$d स्टेटस ऑटो-सेव हुए</item>
+    </plurals>
+    <string name="setting_language">भाषा</string>
+    <string name="action_more">और</string>
+    <string name="action_move_to_person">किसी व्यक्ति में भेजें</string>
+    <string name="action_send_whatsapp">WhatsApp पर भेजें</string>
+    <string name="action_unlock">अनलॉक करें</string>
+    <string name="audio_ready">आपका ऑडियो तैयार है: %1$s</string>
+    <string name="collage_gaps">दूरी</string>
+    <string name="collage_grid">ग्रिड</string>
+    <string name="collage_hero">बड़ा + छोटे</string>
+    <string name="collage_rows">पंक्तियाँ</string>
+    <string name="create_subtitle">अपने स्टेटस और स्टिकर खुद बनाएँ।</string>
+    <string name="lock_desc">सेव किए स्टेटस देखने के लिए फ़िंगरप्रिंट या स्क्रीन लॉक इस्तेमाल करें।</string>
+    <string name="lock_prompt_title">Glintbox अनलॉक करें</string>
+    <string name="lock_title">सेव किए लॉक हैं</string>
+    <string name="msg_bin_emptied">\"हाल में डिलीट किए\" खाली हो गया</string>
+    <string name="msg_export_failed">ZIP फ़ाइल नहीं बन पाई</string>
+    <string name="msg_exported">%1$d फ़ाइलें एक्सपोर्ट हुईं</string>
+    <string name="msg_moved_out">व्यक्ति के फ़ोल्डर से बाहर किया</string>
+    <string name="msg_moved_to">%1$s में भेज दिया</string>
+    <string name="msg_no_duplicates">कोई डुप्लिकेट नहीं मिला</string>
+    <string name="msg_nothing_to_clean">इतना पुराना कुछ नहीं है</string>
+    <string name="msg_sticker_added">स्टिकर जुड़ गया</string>
+    <string name="msg_sticker_rejected">WhatsApp यह पैक नहीं जोड़ पाया। WhatsApp अपडेट करके फिर कोशिश करें।</string>
+    <string name="seconds_short">%1$d से</string>
+    <string name="section_privacy">प्राइवेसी</string>
+    <string name="setting_lock">सेव किए लॉक करें</string>
+    <string name="setting_lock_desc">फ़िंगरप्रिंट या स्क्रीन लॉक माँगें</string>
+    <string name="setting_lock_unavailable">पहले फ़ोन में स्क्रीन लॉक लगाएँ</string>
+    <string name="shape_circle">गोल</string>
+    <string name="shape_rounded">गोल कोने</string>
+    <string name="shape_square">चौकोर</string>
+    <string name="split_desc">यह वीडियो %1$s का है। हर हिस्सा कितना लंबा हो, चुनें।</string>
+    <string name="split_progress">%2$d में से %1$d हिस्सा बन रहा है…</string>
+    <string name="split_some_failed">%1$d हिस्से नहीं बन पाए</string>
+    <string name="sticker_add_to_pack">मेरे स्टिकर में जोड़ें</string>
+    <string name="sticker_add_whatsapp">WhatsApp में जोड़ें</string>
+    <string name="sticker_empty_desc">किसी भी फ़ोटो को WhatsApp स्टिकर बनाएँ। 3 बनाने पर पैक WhatsApp में जोड़ सकते हैं।</string>
+    <string name="sticker_empty_title">अभी कोई स्टिकर नहीं</string>
+    <string name="sticker_hint">हटाने के लिए स्टिकर को दबाकर रखें।</string>
+    <string name="sticker_new">नया स्टिकर</string>
+    <string name="sticker_no_person">इस फ़ोटो में कोई व्यक्ति नहीं मिला</string>
+    <string name="sticker_pack_name">मेरे स्टिकर %1$d</string>
+    <string name="sticker_remove_bg">बैकग्राउंड हटाएँ</string>
+    <string name="sticker_remove_bg_desc">सिर्फ़ व्यक्ति रहेगा</string>
+    <string name="sticker_remove_title">यह स्टिकर हटाएँ?</string>
+    <string name="storage_actions">सफ़ाई</string>
+    <string name="storage_cleanup">पुराने सेव हटाएँ</string>
+    <string name="storage_cleanup_desc">पुराने सेव \"हाल में डिलीट किए\" में भेजें</string>
+    <string name="storage_duplicates">डुप्लिकेट हटाएँ</string>
+    <string name="storage_duplicates_desc">दो बार सेव किए स्टेटस ढूँढें</string>
+    <string name="storage_empty_bin">\"हाल में डिलीट किए\" खाली करें</string>
+    <string name="storage_export">सब ZIP में एक्सपोर्ट करें</string>
+    <string name="storage_export_desc">अपने सेव का बैकअप लें या नए फ़ोन में ले जाएँ</string>
+    <string name="storage_older_than">%1$d दिन से पुराने</string>
+    <string name="storage_photos">फ़ोटो (%1$d)</string>
+    <string name="storage_row_desc">इस्तेमाल हुई जगह, बैकअप और सफ़ाई</string>
+    <string name="storage_title">स्टोरेज</string>
+    <string name="storage_used">आपके सेव ने ली है</string>
+    <string name="storage_videos">वीडियो (%1$d)</string>
+    <string name="support_body">Glintbox में कोई ऐड नहीं है और कभी नहीं होगा। अगर यह आपका समय बचाता है, तो आप मुझे एक चाय पिला सकते हैं। सारे फ़ीचर हमेशा मुफ़्त रहेंगे।</string>
+    <string name="support_heading">Glintbox को ऐड-फ़्री रखें</string>
+    <string name="support_note">भुगतान Google Play से होता है। Glintbox आपके कार्ड या अकाउंट की जानकारी कभी नहीं देखता।</string>
+    <string name="support_row_desc">अपनी मर्ज़ी से टिप, कभी कोई ऐड नहीं</string>
+    <string name="support_thanks_body">आप Glintbox को सबके लिए मुफ़्त और ऐड-फ़्री रखने में मदद कर रहे हैं।</string>
+    <string name="support_thanks_title">धन्यवाद!</string>
+    <string name="support_title">Glintbox को सपोर्ट करें</string>
+    <string name="support_unavailable">अभी टिप उपलब्ध नहीं है। Google Play से इंस्टॉल करने पर यह काम करता है।</string>
+    <string name="tab_create">बनाएँ</string>
+    <string name="text_align">टेक्स्ट की जगह</string>
+    <string name="text_status_hint">अपना स्टेटस लिखें</string>
+    <string name="tool_audio">वीडियो से ऑडियो</string>
+    <string name="tool_audio_desc">वीडियो का गाना रखें</string>
+    <string name="tool_collage">फ़ोटो कोलाज</string>
+    <string name="tool_collage_desc">एक स्टेटस में 6 फ़ोटो तक</string>
+    <string name="tool_failed">इस फ़ाइल में कुछ गड़बड़ हुई। कोई दूसरी फ़ाइल आज़माएँ।</string>
+    <string name="tool_fit">फ़ोटो को स्टेटस में फ़िट करें</string>
+    <string name="tool_fit_desc">बिना काटे, धुंधले किनारों के साथ</string>
+    <string name="tool_split">वीडियो स्प्लिटर</string>
+    <string name="tool_split_desc">लंबे वीडियो को स्टेटस के हिस्सों में काटें</string>
+    <string name="tool_sticker">स्टिकर मेकर</string>
+    <string name="tool_sticker_desc">फ़ोटो से WhatsApp स्टिकर बनाएँ</string>
+    <string name="tool_text">टेक्स्ट स्टेटस</string>
+    <string name="tool_text_desc">रंग या ग्रेडिएंट पर आपके शब्द</string>
+    <string name="tool_trim">वीडियो काटें</string>
+    <string name="tool_trim_desc">सिर्फ़ सबसे अच्छा हिस्सा रखें</string>
+    <string name="working">हो रहा है…</string>
+    <plurals name="split_into">
+        <item quantity="one">%1$d हिस्से में बाँटें</item>
+        <item quantity="other">%1$d हिस्सों में बाँटें</item>
+    </plurals>
+    <plurals name="sticker_count">
+        <item quantity="one">%1$d स्टिकर</item>
+        <item quantity="other">%1$d स्टिकर</item>
+    </plurals>
+    <plurals name="sticker_need_more">
+        <item quantity="one">WhatsApp में जोड़ने के लिए %1$d और बनाएँ</item>
+        <item quantity="other">WhatsApp में जोड़ने के लिए %1$d और बनाएँ</item>
+    </plurals>
+</resources>

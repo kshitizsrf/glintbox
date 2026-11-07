@@ -1,12 +1,12 @@
 package com.glintbox.app.ui.onboarding
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,54 +24,43 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.AutoMode
+import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.CreateNewFolder
-import androidx.compose.material.icons.rounded.DriveFolderUpload
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Gavel
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Handshake
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PhoneAndroid
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.VideoLibrary
-import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.glintbox.app.R
-import com.glintbox.app.data.SaveRepository
 import com.glintbox.app.data.model.AccessState
-import com.glintbox.app.data.model.SaveTarget
 import com.glintbox.app.data.model.WaSource
 import com.glintbox.app.ui.MainViewModel
 import com.glintbox.app.ui.common.rememberFolderAccess
-import com.glintbox.app.ui.components.AuroraBackground
-import com.glintbox.app.ui.components.GlassButton
-import com.glintbox.app.ui.components.GlassCard
-import com.glintbox.app.ui.components.GlowIcon
-import com.glintbox.app.ui.components.GradientButton
-import com.glintbox.app.ui.components.GradientText
-import com.glintbox.app.ui.theme.LocalGlint
+import com.glintbox.app.ui.components.AppBackground
+import com.glintbox.app.ui.components.IconBadge
+import com.glintbox.app.ui.components.Panel
+import com.glintbox.app.ui.components.PrimaryButton
+import com.glintbox.app.ui.components.successColors
 import kotlinx.coroutines.launch
 
-private const val PAGE_COUNT = 4
+private const val PAGE_COUNT = 3
 
 @Composable
 fun OnboardingScreen(
@@ -83,10 +72,9 @@ fun OnboardingScreen(
     val scope = rememberCoroutineScope()
     val folderAccess = rememberFolderAccess(vm)
     val access by vm.access.collectAsStateWithLifecycle()
-    val saved by vm.saved.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
 
-    AuroraBackground {
+    AppBackground {
         Column(
             Modifier
                 .fillMaxSize()
@@ -103,19 +91,12 @@ fun OnboardingScreen(
                 ) {
                     when (page) {
                         0 -> WelcomePage()
-                        1 -> RespectPage(onOpenPrivacy)
-                        2 -> AccessPage(
+                        1 -> NotePage(onOpenPrivacy)
+                        else -> AccessPage(
                             sources = settings?.enabledSources.orEmpty().sortedBy { it.ordinal },
                             access = access,
                             isInstalled = vm::isInstalled,
                             onGrant = folderAccess.requestStatusAccess,
-                        )
-                        else -> SaveLocationPage(
-                            pathLabel = saved.pathLabel,
-                            target = saved.target,
-                            needsSaf = vm.needsSafForDefault,
-                            onSetupDefault = folderAccess.requestDefaultSaveFolder,
-                            onChooseCustom = folderAccess.requestCustomSaveFolder,
                         )
                     }
                 }
@@ -129,7 +110,7 @@ fun OnboardingScreen(
             ) {
                 PageDots(count = PAGE_COUNT, current = pager.currentPage, modifier = Modifier.weight(1f))
                 val last = pager.currentPage == PAGE_COUNT - 1
-                GradientButton(
+                PrimaryButton(
                     text = stringResource(
                         when {
                             last -> R.string.action_get_started
@@ -140,7 +121,6 @@ fun OnboardingScreen(
                     onClick = {
                         if (last) onFinish() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
                     },
-                    modifier = Modifier.animateContentSize(),
                 )
             }
         }
@@ -149,21 +129,15 @@ fun OnboardingScreen(
 
 @Composable
 private fun PageDots(count: Int, current: Int, modifier: Modifier = Modifier) {
-    val glint = LocalGlint.current
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         repeat(count) { i ->
-            val width by animateDpAsState(if (i == current) 26.dp else 8.dp, label = "dot")
+            val width by animateDpAsState(if (i == current) 20.dp else 8.dp, label = "dot")
             Box(
                 Modifier
                     .height(8.dp)
                     .width(width)
                     .clip(CircleShape)
-                    .background(
-                        if (i == current) Brush.horizontalGradient(glint.gradient)
-                        else Brush.horizontalGradient(
-                            listOf(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.outline),
-                        ),
-                    ),
+                    .background(if (i == current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
             )
         }
     }
@@ -171,81 +145,71 @@ private fun PageDots(count: Int, current: Int, modifier: Modifier = Modifier) {
 
 @Composable
 private fun WelcomePage() {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        GlowIcon(Icons.Rounded.AutoAwesome, size = 96.dp)
-        Spacer(Modifier.height(28.dp))
-        GradientText(stringResource(R.string.app_name), style = MaterialTheme.typography.displayMedium)
+    Column(Modifier.fillMaxWidth()) {
+        AppIcon(size = 72.dp)
+        Spacer(Modifier.height(24.dp))
+        Text(stringResource(R.string.onboarding_title), style = MaterialTheme.typography.displaySmall)
         Spacer(Modifier.height(8.dp))
         Text(
             stringResource(R.string.onboarding_tagline),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(32.dp))
-        FeatureRow(Icons.Rounded.VideoLibrary, R.string.feature_media_title, R.string.feature_media_desc)
-        FeatureRow(Icons.Rounded.AutoMode, R.string.feature_auto_title, R.string.feature_auto_desc)
-        FeatureRow(Icons.Rounded.Folder, R.string.feature_folder_title, R.string.feature_folder_desc)
-        FeatureRow(Icons.Rounded.Palette, R.string.feature_theme_title, R.string.feature_theme_desc)
-        FeatureRow(Icons.Rounded.WifiOff, R.string.feature_private_title, R.string.feature_private_desc)
+        Spacer(Modifier.height(28.dp))
+        Point(Icons.Rounded.Download, R.string.feature_save)
+        Point(Icons.Rounded.Block, R.string.feature_no_ads)
+        Point(Icons.Rounded.PhoneAndroid, R.string.feature_private)
+    }
+}
+
+/** The launcher icon, drawn from its two adaptive-icon layers (painterResource can't load mipmaps). */
+@Composable
+private fun AppIcon(size: Dp) {
+    Box(
+        Modifier
+            .size(size)
+            .clip(RoundedCornerShape(size * 0.28f)),
+    ) {
+        Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+        Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
     }
 }
 
 @Composable
-private fun FeatureRow(icon: ImageVector, title: Int, desc: Int) {
+private fun Point(icon: ImageVector, text: Int) {
     Row(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .size(42.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center,
-        ) { Icon(icon, null, tint = MaterialTheme.colorScheme.primary) }
+        IconBadge(icon, size = 40.dp)
         Spacer(Modifier.width(14.dp))
-        Column {
-            Text(stringResource(title), style = MaterialTheme.typography.titleSmall)
-            Text(stringResource(desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        Text(stringResource(text), style = MaterialTheme.typography.titleMedium)
     }
 }
 
 @Composable
-private fun RespectPage(onOpenPrivacy: () -> Unit) {
+private fun NotePage(onOpenPrivacy: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        GlowIcon(Icons.Rounded.Shield, size = 72.dp)
-        Spacer(Modifier.height(20.dp))
         Text(stringResource(R.string.respect_title), style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(16.dp))
-        GlassCard(Modifier.fillMaxWidth()) {
-            Bullet(Icons.Rounded.Gavel, stringResource(R.string.respect_point_affiliation))
-            Bullet(Icons.Rounded.Shield, stringResource(R.string.respect_point_consent))
+        Spacer(Modifier.height(20.dp))
+        Panel(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)) {
+            Bullet(Icons.Rounded.Info, stringResource(R.string.respect_point_affiliation))
+            Bullet(Icons.Rounded.Handshake, stringResource(R.string.respect_point_consent))
             Bullet(Icons.Rounded.PhoneAndroid, stringResource(R.string.respect_point_local))
-            Bullet(Icons.Rounded.WifiOff, stringResource(R.string.respect_point_offline))
         }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            stringResource(R.string.read_privacy_policy),
-            style = MaterialTheme.typography.labelLarge.copy(textDecoration = TextDecoration.Underline),
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
-                .clickable(role = Role.Button, onClick = onOpenPrivacy)
-                .padding(8.dp),
-        )
+        Spacer(Modifier.height(8.dp))
+        TextButton(onClick = onOpenPrivacy) { Text(stringResource(R.string.read_privacy_policy)) }
     }
 }
 
 @Composable
 private fun Bullet(icon: ImageVector, text: String) {
-    Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.Top) {
-        Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(12.dp))
-        Text(text, style = MaterialTheme.typography.bodyMedium)
+    Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.Top) {
+        Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(14.dp))
+        Text(text, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
@@ -256,112 +220,51 @@ private fun AccessPage(
     isInstalled: (WaSource) -> Boolean,
     onGrant: (WaSource) -> Unit,
 ) {
+    val (success, _) = successColors()
+    // Only offer the apps that are actually on this phone (fall back to all if neither is).
+    val shown = sources.filter(isInstalled).ifEmpty { sources }
     Column(Modifier.fillMaxWidth()) {
-        GlowIcon(Icons.Rounded.LockOpen, size = 72.dp)
+        IconBadge(Icons.Rounded.LockOpen, size = 56.dp)
         Spacer(Modifier.height(20.dp))
         Text(stringResource(R.string.onboarding_access_title), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(8.dp))
         Text(
             stringResource(R.string.onboarding_access_desc),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(20.dp))
-        sources.forEach { source ->
+        shown.forEach { source ->
             val granted = access[source] == AccessState.GRANTED
-            val installed = isInstalled(source)
-            GlassCard(
+            Panel(
                 Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 12.dp),
+                    .padding(bottom = 10.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(source.labelRes), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            stringResource(
-                                when {
-                                    granted -> R.string.source_access_granted
-                                    !installed -> R.string.source_not_installed
-                                    else -> R.string.source_access_needed
-                                },
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+                    Text(
+                        stringResource(source.labelRes),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f),
+                    )
                     if (granted) {
                         Icon(
                             Icons.Rounded.CheckCircle,
                             contentDescription = stringResource(R.string.source_access_granted),
-                            tint = Color(0xFF10B981),
-                            modifier = Modifier.size(30.dp),
+                            tint = success,
+                            modifier = Modifier
+                                .padding(end = 4.dp)
+                                .size(28.dp),
                         )
                     } else {
-                        GradientButton(
-                            text = stringResource(R.string.action_allow),
-                            onClick = { onGrant(source) },
-                            height = 44.dp,
-                        )
+                        PrimaryButton(text = stringResource(R.string.action_allow), onClick = { onGrant(source) })
                     }
                 }
             }
         }
         Text(
             stringResource(R.string.onboarding_access_skip),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun SaveLocationPage(
-    pathLabel: String,
-    target: SaveTarget?,
-    needsSaf: Boolean,
-    onSetupDefault: () -> Unit,
-    onChooseCustom: () -> Unit,
-) {
-    val defaultReady = target is SaveTarget.LegacyFolder || (target as? SaveTarget.Tree)?.isDefault == true
-    Column(Modifier.fillMaxWidth()) {
-        GlowIcon(Icons.Rounded.Folder, size = 72.dp)
-        Spacer(Modifier.height(20.dp))
-        Text(stringResource(R.string.onboarding_save_title), style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(R.string.onboarding_save_desc, SaveRepository.DEFAULT_FOLDER),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(20.dp))
-        GlassCard(Modifier.fillMaxWidth()) {
-            Text(
-                stringResource(R.string.current_location),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Text(pathLabel, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(16.dp))
-            if (needsSaf && !defaultReady) {
-                GradientButton(
-                    text = stringResource(R.string.action_setup_default),
-                    onClick = onSetupDefault,
-                    icon = Icons.Rounded.CreateNewFolder,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Spacer(Modifier.height(10.dp))
-            }
-            GlassButton(
-                text = stringResource(R.string.action_choose_other_folder),
-                onClick = onChooseCustom,
-                icon = Icons.Rounded.DriveFolderUpload,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            stringResource(R.string.onboarding_save_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

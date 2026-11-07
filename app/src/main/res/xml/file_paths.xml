@@ -3,4 +3,12 @@
     <external-path
         name="external"
         path="." />
+    <!-- Trimmed video clips, shared straight from the trim screen. -->
+    <cache-path
+        name="clips"
+        path="clips/" />
+    <!-- Output of the creator tools (collages, splits, stickers, audio). -->
+    <cache-path
+        name="tools"
+        path="tools/" />
 </paths>

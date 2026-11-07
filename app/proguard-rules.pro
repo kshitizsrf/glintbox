@@ -40,3 +40,15 @@
 # Silence warnings for optional annotations some libraries reference.
 -dontwarn org.jetbrains.annotations.**
 -dontwarn javax.annotation.**
+
+# ------------------------------------------------- Play review / update ktx
+# The ktx helpers reference an annotation that only exists in full Play Services; it's never used at runtime.
+-dontwarn com.google.android.gms.common.annotation.NoNullnessRewrite
+
+# ---------------------------------------------------------- ML Kit (sticker cut-outs)
+# ML Kit wires its pieces together by type at runtime; R8 full mode merges/strips those types and the
+# segmenter then fails to start (NPE in SegmenterImpl.<init>). Keep ML Kit and its internal classes intact.
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_** { *; }
+-keep class com.google.android.gms.internal.mlkit_common.** { *; }
+-keep class com.google.firebase.components.** { *; }

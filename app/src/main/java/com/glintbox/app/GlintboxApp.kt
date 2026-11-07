@@ -14,6 +14,9 @@ import coil3.video.VideoFrameDecoder
 import com.glintbox.app.data.SaveRepository
 import com.glintbox.app.data.SettingsRepository
 import com.glintbox.app.data.StatusRepository
+import com.glintbox.app.data.TrashRepository
+import com.glintbox.app.media.StickerStore
+import com.glintbox.app.util.SupportStore
 
 class GlintboxApp : Application(), SingletonImageLoader.Factory {
 
@@ -45,6 +48,9 @@ class AppContainer(context: Context) {
     val settings = SettingsRepository(context)
     val statuses = StatusRepository(context)
     val saves = SaveRepository(context)
+    val trash = TrashRepository(context, saves)
+    val stickers = StickerStore(context)
+    val support = SupportStore(context)
 }
 
 val Context.appContainer: AppContainer

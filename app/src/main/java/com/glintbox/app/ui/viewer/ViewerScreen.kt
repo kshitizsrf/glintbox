@@ -1,6 +1,19 @@
 package com.glintbox.app.ui.viewer
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import kotlin.math.abs
+import kotlinx.coroutines.launch
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -25,9 +38,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Schedule
@@ -66,9 +83,17 @@ import coil3.video.videoFrameMillis
 import com.glintbox.app.R
 import com.glintbox.app.data.model.StatusMedia
 import com.glintbox.app.ui.MainViewModel
-import com.glintbox.app.ui.theme.LocalGlint
+import com.glintbox.app.ui.common.PersonDialog
+import com.glintbox.app.ui.tools.ToolLaunch
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material.icons.rounded.AudioFile
+import androidx.compose.material.icons.rounded.Crop169
+import androidx.compose.material.icons.rounded.EmojiEmotions
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Splitscreen
+import com.glintbox.app.ui.components.successColors
 import com.glintbox.app.util.Intents
-import com.glintbox.app.util.fileSize
 import com.glintbox.app.util.hoursUntilExpiry
 import com.glintbox.app.util.relativeTime
 
@@ -78,6 +103,8 @@ fun ViewerScreen(
     startIndex: Int,
     savedMode: Boolean,
     onBack: () -> Unit,
+    onTrim: (StatusMedia) -> Unit,
+    onTool: (ToolLaunch) -> Unit,
 ) {
     val items = vm.viewerItems
     if (items.isEmpty()) {
@@ -96,6 +123,8 @@ fun ViewerScreen(
     var chromeVisible by remember { mutableStateOf(true) }
     var zoomed by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf<StatusMedia?>(null) }
+    var askPerson by remember { mutableStateOf(false) }
+    var moreMenu by remember { mutableStateOf(false) }
 
     val current = items[pagerState.currentPage.coerceIn(0, items.lastIndex)]
     val isSaved = savedMode || current.name in saved.names
@@ -103,17 +132,46 @@ fun ViewerScreen(
 
     LaunchedEffect(pagerState.settledPage) { zoomed = false }
 
+    // Swipe down (or up) to close, like a photo gallery.
+    val scope = rememberCoroutineScope()
+    val dismissOffset = remember { Animatable(0f) }
+    val dismissThreshold = with(LocalDensity.current) { 120.dp.toPx() }
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val dragProgress = (abs(dismissOffset.value) / (dismissThreshold * 3)).coerceIn(0f, 1f)
+
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(Color.Black)
+            .draggable(
+                orientation = Orientation.Vertical,
+                enabled = !zoomed,
+                state = rememberDraggableState { delta -> scope.launch { dismissOffset.snapTo(dismissOffset.value + delta) } },
+                onDragStarted = { chromeVisible = false },
+                onDragStopped = { velocity ->
+                    if (abs(dismissOffset.value) > dismissThreshold || abs(velocity) > 3_000f) {
+                        onBack()
+                    } else {
+                        dismissOffset.animateTo(0f)
+                        chromeVisible = true
+                    }
+                },
+            ),
     ) {
         HorizontalPager(
             state = pagerState,
-            userScrollEnabled = !zoomed,
+            userScrollEnabled = !zoomed && dismissOffset.value == 0f,
             key = { items[it].id },
             beyondViewportPageCount = 1,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    translationY = dismissOffset.value
+                    val shrink = 1f - dragProgress * 0.25f
+                    scaleX = shrink
+                    scaleY = shrink
+                    alpha = 1f - dragProgress * 0.5f
+                },
         ) { page ->
             val item = items[page]
             if (!item.isVideo) {
@@ -130,8 +188,9 @@ fun ViewerScreen(
             } else if (page == pagerState.settledPage) {
                 VideoPlayer(
                     uri = item.uri,
-                    onControllerVisible = { chromeVisible = it },
-                    modifier = Modifier.padding(bottom = if (chromeVisible) 96.dp else 0.dp),
+                    chromeVisible = chromeVisible,
+                    onTap = { chromeVisible = !chromeVisible },
+                    controlsPadding = PaddingValues(bottom = navBottom + 104.dp),
                 )
             } else {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -161,7 +220,7 @@ fun ViewerScreen(
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DarkCircleButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), onBack)
+                DarkCircleButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back), onClick = onBack)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -170,14 +229,49 @@ fun ViewerScreen(
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
-                        "${relativeTime(current.modified)} · ${fileSize(current.size)}",
+                        relativeTime(current.modified),
                         color = Color.White.copy(alpha = 0.75f),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                if (!savedMode) {
+                Box {
+                    DarkCircleButton(Icons.Rounded.MoreVert, stringResource(R.string.action_more)) { moreMenu = true }
+                    DropdownMenu(expanded = moreMenu, onDismissRequest = { moreMenu = false }) {
+                        val uri = current.uri.toString()
+                        @Composable
+                        fun item(label: Int, icon: ImageVector, action: () -> Unit) = DropdownMenuItem(
+                            text = { Text(stringResource(label)) },
+                            leadingIcon = { Icon(icon, null) },
+                            onClick = {
+                                moreMenu = false
+                                action()
+                            },
+                        )
+                        if (current.isVideo) {
+                            item(R.string.tool_split, Icons.Rounded.Splitscreen) { onTool(ToolLaunch.Split(uri)) }
+                            item(R.string.tool_audio, Icons.Rounded.AudioFile) { onTool(ToolLaunch.Audio(uri)) }
+                        } else {
+                            item(R.string.tool_fit, Icons.Rounded.Crop169) { onTool(ToolLaunch.Fit(uri)) }
+                            item(R.string.tool_sticker, Icons.Rounded.EmojiEmotions) { onTool(ToolLaunch.Sticker(uri)) }
+                        }
+                        if (savedMode) item(R.string.action_move_to_person, Icons.Rounded.PersonAdd) { askPerson = true }
+                    }
+                }
+                Spacer(Modifier.width(8.dp))
+                if (savedMode) {
+                    val favorite = current.name in settings?.favorites.orEmpty()
+                    DarkCircleButton(
+                        if (favorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+                        stringResource(if (favorite) R.string.action_unfavorite else R.string.action_favorite),
+                        tint = if (favorite) Color(0xFFFFC94D) else Color.White,
+                    ) { vm.toggleFavorite(current) }
+                } else {
+                    if (!isSaved) {
+                        DarkCircleButton(Icons.Rounded.PersonAdd, stringResource(R.string.person_title)) { askPerson = true }
+                        Spacer(Modifier.width(8.dp))
+                    }
                     hoursUntilExpiry(current.modified)?.let { hours ->
                         Row(
                             modifier = Modifier
@@ -218,6 +312,9 @@ fun ViewerScreen(
                 ViewerAction(Icons.Rounded.Share, stringResource(R.string.action_share)) {
                     if (!Intents.share(context, listOf(current))) vm.message(R.string.msg_share_failed)
                 }
+                if (current.isVideo) {
+                    ViewerAction(Icons.Rounded.ContentCut, stringResource(R.string.action_trim)) { onTrim(current) }
+                }
                 val sourcePackage = current.source?.packageName ?: settings?.activeSource?.packageName
                 if (sourcePackage != null) {
                     ViewerAction(Icons.Rounded.Repeat, stringResource(R.string.action_repost)) {
@@ -228,18 +325,14 @@ fun ViewerScreen(
                 }
                 if (savedMode) {
                     ViewerAction(Icons.Rounded.Delete, stringResource(R.string.action_delete)) {
-                        if (settings?.confirmDelete != false) {
-                            confirmDelete = current
-                        } else {
-                            vm.delete(listOf(current))
-                        }
+                        confirmDelete = current
                     }
                 } else {
                     SaveAction(
                         saved = isSaved,
                         saving = isSaving,
                         onClick = {
-                            if (settings?.haptics != false) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             vm.save(current)
                         },
                     )
@@ -248,12 +341,23 @@ fun ViewerScreen(
         }
     }
 
+    if (askPerson) {
+        PersonDialog(
+            recent = settings?.recentPeople.orEmpty(),
+            onSave = { who ->
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                if (savedMode) vm.moveToPerson(current, who) else vm.save(current, person = who)
+                askPerson = false
+            },
+            onDismiss = { askPerson = false },
+        )
+    }
+
     confirmDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
-            icon = { Icon(Icons.Rounded.Delete, null) },
             title = { Text(pluralStringResource(R.plurals.delete_title, 1, 1)) },
-            text = { Text(stringResource(R.string.delete_message)) },
+            text = { Text(pluralStringResource(R.plurals.delete_message, 1)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = null
@@ -268,7 +372,7 @@ fun ViewerScreen(
 }
 
 @Composable
-private fun DarkCircleButton(icon: ImageVector, description: String, onClick: () -> Unit) {
+private fun DarkCircleButton(icon: ImageVector, description: String, tint: Color = Color.White, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .size(44.dp)
@@ -277,7 +381,7 @@ private fun DarkCircleButton(icon: ImageVector, description: String, onClick: ()
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = description, tint = Color.White)
+        Icon(icon, contentDescription = description, tint = tint)
     }
 }
 
@@ -304,27 +408,26 @@ private fun ViewerAction(icon: ImageVector, label: String, onClick: () -> Unit) 
 
 @Composable
 private fun SaveAction(saved: Boolean, saving: Boolean, onClick: () -> Unit) {
-    val glint = LocalGlint.current
+    val (success, onSuccess) = successColors()
+    val container = if (saved) success else MaterialTheme.colorScheme.primary
+    val content = if (saved) onSuccess else MaterialTheme.colorScheme.onPrimary
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(26.dp))
-            .background(
-                if (saved) Brush.horizontalGradient(listOf(Color(0xFF10B981), Color(0xFF059669)))
-                else Brush.horizontalGradient(glint.gradient),
-            )
+            .clip(RoundedCornerShape(50))
+            .background(container)
             .clickable(enabled = !saving && !saved, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 22.dp, vertical = 14.dp),
+            .padding(horizontal = 24.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         when {
-            saving -> CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-            saved -> Icon(Icons.Rounded.DownloadDone, null, tint = Color.White)
-            else -> Icon(Icons.Rounded.Download, null, tint = Color.White)
+            saving -> CircularProgressIndicator(Modifier.size(20.dp), color = content, strokeWidth = 2.dp)
+            saved -> Icon(Icons.Rounded.Check, null, tint = content)
+            else -> Icon(Icons.Rounded.Download, null, tint = content)
         }
         Spacer(Modifier.width(8.dp))
         Text(
             stringResource(if (saved) R.string.state_saved else R.string.action_save),
-            color = Color.White,
+            color = content,
             style = MaterialTheme.typography.titleSmall,
         )
     }

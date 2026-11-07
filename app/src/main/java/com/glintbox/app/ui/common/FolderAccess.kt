@@ -32,8 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.glintbox.app.R
@@ -41,8 +39,7 @@ import com.glintbox.app.data.SaveRepository
 import com.glintbox.app.data.model.WaSource
 import com.glintbox.app.data.storage.Saf
 import com.glintbox.app.ui.MainViewModel
-import com.glintbox.app.ui.components.GlowIcon
-import com.glintbox.app.ui.theme.LocalGlint
+import com.glintbox.app.ui.components.IconBadge
 
 /**
  * Every folder grant in the app goes through here so the user always sees a short,
@@ -96,12 +93,11 @@ fun rememberFolderAccess(vm: MainViewModel): FolderAccess {
 
     when (val g = guide) {
         is Guide.Status -> GuideDialog(
-            icon = { GlowIcon(Icons.Rounded.FolderOpen, size = 52.dp) },
+            icon = { IconBadge(Icons.Rounded.FolderOpen) },
             title = stringResource(R.string.guide_status_title, stringResource(g.source.labelRes)),
             steps = listOf(
                 stringResource(R.string.guide_status_step1),
                 stringResource(R.string.guide_status_step2),
-                stringResource(R.string.guide_status_step3),
             ),
             note = stringResource(R.string.guide_status_note),
             onConfirm = {
@@ -112,15 +108,14 @@ fun rememberFolderAccess(vm: MainViewModel): FolderAccess {
             onDismiss = { guide = null },
         )
         Guide.DefaultFolder -> GuideDialog(
-            icon = { GlowIcon(Icons.Rounded.CreateNewFolder, size = 52.dp) },
+            icon = { IconBadge(Icons.Rounded.CreateNewFolder) },
             title = stringResource(R.string.guide_default_title),
             steps = listOf(
-                stringResource(R.string.guide_default_step1),
-                stringResource(R.string.guide_default_step2, SaveRepository.DEFAULT_FOLDER),
+                stringResource(R.string.guide_default_step1, SaveRepository.DEFAULT_FOLDER),
+                stringResource(R.string.guide_default_step2),
                 stringResource(R.string.guide_default_step3),
-                stringResource(R.string.guide_default_step4),
             ),
-            note = stringResource(R.string.guide_default_note),
+            note = null,
             onConfirm = {
                 guide = null
                 pendingDefault = true
@@ -161,15 +156,14 @@ private fun GuideDialog(
     icon: @Composable () -> Unit,
     title: String,
     steps: List<String>,
-    note: String,
+    note: String?,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val glint = LocalGlint.current
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = icon,
-        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
+        title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 steps.forEachIndexed { index, step ->
@@ -178,23 +172,25 @@ private fun GuideDialog(
                             modifier = Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .background(Brush.linearGradient(glint.gradient)),
+                                .background(MaterialTheme.colorScheme.primary),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("${index + 1}", color = Color.White, style = MaterialTheme.typography.labelMedium)
+                            Text("${index + 1}", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelMedium)
                         }
                         Spacer(Modifier.width(12.dp))
                         Text(step, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                     }
                 }
-                Text(
-                    note,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
-                )
+                if (note != null) {
+                    Text(
+                        note,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp),
+                    )
+                }
             }
         },
         confirmButton = {

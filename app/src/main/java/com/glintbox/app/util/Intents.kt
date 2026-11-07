@@ -61,6 +61,23 @@ object Intents {
         return runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
     }
 
+    /** Opens a chat with [digits] (country code + number) without saving the contact first. */
+    fun openChat(context: Context, digits: String): Boolean {
+        val link = "https://wa.me/$digits".toUri()
+        val preferred = listOf("com.whatsapp", "com.whatsapp.w4b")
+            .firstOrNull { context.packageManager.getLaunchIntentForPackage(it) != null }
+        val intent = Intent(Intent.ACTION_VIEW, link).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (preferred != null) intent.setPackage(preferred)
+        return runCatching { context.startActivity(intent) }.isSuccess ||
+            runCatching { context.startActivity(intent.setPackage(null)) }.isSuccess
+    }
+
+    /** Android 13+ per-app language screen (the languages come from locales_config.xml). */
+    fun openLanguageSettings(context: Context) {
+        val intent = Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS, "package:${context.packageName}".toUri())
+        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+
     fun rateApp(context: Context) {
         val id = context.packageName.removeSuffix(".debug")
         val market = Intent(Intent.ACTION_VIEW, "market://details?id=$id".toUri())

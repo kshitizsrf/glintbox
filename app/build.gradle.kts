@@ -24,8 +24,8 @@ android {
         applicationId = "com.glintbox.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -52,6 +52,15 @@ android {
             signingConfig = signingConfigs.findByName("release")
             // Bundle native debug symbols from libraries so Play can symbolicate native crashes.
             ndk { debugSymbolLevel = "SYMBOL_TABLE" }
+        }
+        // Release code (R8, no debug overhead) signed with the debug key, installable next to the
+        // Play version. Use it to judge real scrolling/rendering speed: ./gradlew installBenchmark
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".bench"
+            versionNameSuffix = "-bench"
+            matchingFallbacks += "release"
         }
         debug {
             applicationIdSuffix = ".debug"
@@ -100,10 +109,18 @@ dependencies {
 
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)
+    implementation(libs.androidx.media3.transformer)
 
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
     implementation(libs.coil.gif)
+
+    implementation(libs.androidx.fragment)
+    implementation(libs.androidx.biometric)
+    implementation(libs.billing.ktx)
+    implementation(libs.mlkit.segmentation.selfie)
+    implementation(libs.play.review.ktx)
+    implementation(libs.play.app.update.ktx)
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)

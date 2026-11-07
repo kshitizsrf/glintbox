@@ -11,6 +11,7 @@ import com.glintbox.app.appContainer
 import com.glintbox.app.data.model.AccessState
 import com.glintbox.app.data.model.MediaType
 import com.glintbox.app.data.model.SaveResult
+import com.glintbox.app.util.Notifications
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
@@ -42,7 +43,10 @@ class AutoSaveWorker(appContext: Context, params: WorkerParameters) : CoroutineW
                 }
             }
         }
-        if (saved > 0) container.settings.addSaved(saved)
+        if (saved > 0) {
+            container.settings.addSaved(saved)
+            if (settings.autoSaveNotify) Notifications.autoSaved(applicationContext, saved)
+        }
         return Result.success()
     }
 

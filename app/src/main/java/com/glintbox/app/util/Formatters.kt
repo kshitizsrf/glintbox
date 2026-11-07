@@ -1,35 +1,29 @@
 package com.glintbox.app.util
 
+import android.content.Context
 import android.text.format.DateUtils
-import android.text.format.Formatter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import com.glintbox.app.R
 import java.util.concurrent.TimeUnit
 
+/** Compact age for tiles and the viewer: "Just now", "12m", "5h", then a short date. */
 @Composable
 fun relativeTime(timestamp: Long): String {
-    val justNow = stringResource(R.string.just_now)
-    return remember(timestamp, justNow) { formatRelative(timestamp, justNow) }
-}
-
-private fun formatRelative(timestamp: Long, justNow: String): String {
-    if (timestamp <= 0L) return ""
-    if (System.currentTimeMillis() - timestamp < DateUtils.MINUTE_IN_MILLIS) return justNow
-    return DateUtils.getRelativeTimeSpanString(
-        timestamp,
-        System.currentTimeMillis(),
-        DateUtils.MINUTE_IN_MILLIS,
-        DateUtils.FORMAT_ABBREV_RELATIVE,
-    ).toString()
-}
-
-@Composable
-fun fileSize(bytes: Long): String {
     val context = LocalContext.current
-    return remember(bytes) { Formatter.formatShortFileSize(context, bytes) }
+    return remember(timestamp) { formatRelative(context, timestamp) }
+}
+
+private fun formatRelative(context: Context, timestamp: Long): String {
+    if (timestamp <= 0L) return ""
+    val age = System.currentTimeMillis() - timestamp
+    return when {
+        age < DateUtils.MINUTE_IN_MILLIS -> context.getString(R.string.just_now)
+        age < DateUtils.HOUR_IN_MILLIS -> context.getString(R.string.time_minutes, (age / DateUtils.MINUTE_IN_MILLIS).toInt())
+        age < DateUtils.DAY_IN_MILLIS -> context.getString(R.string.time_hours, (age / DateUtils.HOUR_IN_MILLIS).toInt())
+        else -> DateUtils.formatDateTime(context, timestamp, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH)
+    }
 }
 
 /** Statuses disappear 24 h after posting; the file time is a close approximation. Returns hours left or null. */
