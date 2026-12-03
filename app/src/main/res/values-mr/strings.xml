@@ -365,4 +365,7 @@
         <item quantity="other">%1$d क्लिप</item>
     </plurals>
     <string name="sticker_cutout_not_ready">कटआउट टूल तयार होत आहे. एका मिनिटाने पुन्हा प्रयत्न करा.</string>
+    <string name="notif_channel_updates">ॲप अपडेट</string>
+    <string name="notif_update_title">Glintbox ची नवीन आवृत्ती आली आहे</string>
+    <string name="notif_update_text">अपडेट करण्यासाठी टॅप करा. फक्त काही क्षण लागतील.</string>
 </resources>

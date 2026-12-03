@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.edit
 import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -25,12 +26,13 @@ import java.util.concurrent.TimeUnit
 /**
  * Google Play's in-app review sheet. Play decides whether the sheet actually appears (it has its own
  * quota), so we only ask at a good moment: right after a save, once the app has been installed for
- * a few days and has proven useful.
+ * two days and has proven useful (a couple of saves). No pre-prompt or "do you like us?" question:
+ * Play's policy forbids gating or nudging, and the sheet itself is short and easy to dismiss.
  */
 object InAppReview {
-    private val MIN_INSTALL_AGE = TimeUnit.DAYS.toMillis(3)
+    private val MIN_INSTALL_AGE = TimeUnit.DAYS.toMillis(2)
     private val MIN_GAP_BETWEEN_ASKS = TimeUnit.DAYS.toMillis(30)
-    private const val MIN_SAVES = 3
+    private const val MIN_SAVES = 2
 
     fun shouldAsk(context: Context, totalSaved: Int, lastAskedAt: Long, now: Long = System.currentTimeMillis()): Boolean {
         val installedAt = runCatching {
@@ -59,6 +61,7 @@ class InAppUpdates(private val activity: ComponentActivity) : DefaultLifecycleOb
     private val manager = AppUpdateManagerFactory.create(activity)
     private val prefs = activity.getSharedPreferences("in_app_updates", Context.MODE_PRIVATE)
     private var offeredVersion = 0
+    private var forceNextOffer = false
 
     private val launcher = activity.registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode == Activity.RESULT_CANCELED && offeredVersion != 0) {
@@ -81,7 +84,7 @@ class InAppUpdates(private val activity: ComponentActivity) : DefaultLifecycleOb
 
     override fun onCreate(owner: LifecycleOwner) {
         manager.registerListener(listener)
-        manager.appUpdateInfo.addOnSuccessListener(::offerIfAvailable)
+        manager.appUpdateInfo.addOnSuccessListener { offerIfAvailable(it, force = forceNextOffer) }
     }
 
     override fun onResume(owner: LifecycleOwner) {
@@ -98,16 +101,27 @@ class InAppUpdates(private val activity: ComponentActivity) : DefaultLifecycleOb
         manager.unregisterListener(listener)
     }
 
+    /** From the update notification: offer the update even if the user skipped this version before. */
+    fun offerNow() {
+        // Called from Activity.onCreate the regular start-up check hasn't run yet; let it do the forcing
+        // so the update sheet isn't launched twice.
+        if (activity.lifecycle.currentState == Lifecycle.State.INITIALIZED) {
+            forceNextOffer = true
+        } else {
+            manager.appUpdateInfo.addOnSuccessListener { info -> offerIfAvailable(info, force = true) }
+        }
+    }
+
     fun completeUpdate() {
         manager.completeUpdate()
     }
 
-    private fun offerIfAvailable(info: AppUpdateInfo) {
+    private fun offerIfAvailable(info: AppUpdateInfo, force: Boolean = false) {
         if (info.updateAvailability() != UpdateAvailability.UPDATE_AVAILABLE) return
         val urgent = info.updatePriority() >= URGENT_PRIORITY
         when {
             urgent && info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) -> start(info, AppUpdateType.IMMEDIATE)
-            !urgent && prefs.getInt(KEY_DECLINED_VERSION, 0) == info.availableVersionCode() -> Unit
+            !urgent && !force && prefs.getInt(KEY_DECLINED_VERSION, 0) == info.availableVersionCode() -> Unit
             info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE) -> start(info, AppUpdateType.FLEXIBLE)
         }
     }

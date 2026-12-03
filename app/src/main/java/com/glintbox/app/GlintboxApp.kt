@@ -17,6 +17,7 @@ import com.glintbox.app.data.StatusRepository
 import com.glintbox.app.data.TrashRepository
 import com.glintbox.app.media.StickerStore
 import com.glintbox.app.util.SupportStore
+import com.glintbox.app.work.UpdateCheckWorker
 
 class GlintboxApp : Application(), SingletonImageLoader.Factory {
 
@@ -26,6 +27,7 @@ class GlintboxApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        UpdateCheckWorker.schedule(this)
     }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader =

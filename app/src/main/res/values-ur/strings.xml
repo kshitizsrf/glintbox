@@ -365,4 +365,7 @@
         <item quantity="other">%1$d کلپس</item>
     </plurals>
     <string name="sticker_cutout_not_ready">کٹ آؤٹ ٹول تیار ہو رہا ہے۔ ایک منٹ بعد دوبارہ کوشش کریں۔</string>
+    <string name="notif_channel_updates">ایپ اپڈیٹس</string>
+    <string name="notif_update_title">Glintbox کا نیا ورژن آ گیا ہے</string>
+    <string name="notif_update_text">اپڈیٹ کرنے کے لیے ٹیپ کریں۔ بس چند لمحے لگیں گے۔</string>
 </resources>

@@ -410,4 +410,7 @@
         <item quantity="other">%1$d clips</item>
     </plurals>
     <string name="sticker_cutout_not_ready">Getting the cutout tool ready. Try again in a minute.</string>
+    <string name="notif_channel_updates">App updates</string>
+    <string name="notif_update_title">A new version of Glintbox is out</string>
+    <string name="notif_update_text">Tap to update. It only takes a moment.</string>
 </resources>

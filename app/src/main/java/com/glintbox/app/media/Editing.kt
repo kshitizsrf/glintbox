@@ -141,7 +141,7 @@ object PhotoEditor {
         val text = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = edit.captionColor
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            textSize = w * 0.062f
+            textSize = w * 0.08f
             // A soft shadow keeps the words readable on any photo.
             setShadowLayer(w * 0.012f, 0f, w * 0.003f, if (darkText) Color.argb(160, 0, 0, 0) else Color.argb(140, 255, 255, 255))
         }

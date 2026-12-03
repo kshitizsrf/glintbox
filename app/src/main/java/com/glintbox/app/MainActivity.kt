@@ -1,13 +1,17 @@
 package com.glintbox.app
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.graphics.Color
 import android.os.Bundle
 import androidx.fragment.app.FragmentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.content.edit
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,6 +24,8 @@ import com.glintbox.app.ui.theme.GlintboxTheme
 import com.glintbox.app.ui.theme.isAppInDarkTheme
 import com.glintbox.app.util.InAppReview
 import com.glintbox.app.util.InAppUpdates
+import com.glintbox.app.util.Notifications
+import com.glintbox.app.util.EXTRA_OFFER_UPDATE
 import com.glintbox.app.util.EXTRA_TAB
 
 /** A FragmentActivity because the fingerprint lock (BiometricPrompt) needs one. */
@@ -28,6 +34,7 @@ class MainActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleTabIntent(intent)
+        handleUpdateIntent(intent)
     }
 
     private var stoppedAt = 0L
@@ -52,6 +59,28 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    /** The daily update notification opens the app with this extra. */
+    private fun handleUpdateIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OFFER_UPDATE, false) == true) {
+            intent.removeExtra(EXTRA_OFFER_UPDATE)
+            updates.offerNow()
+        }
+    }
+
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    /**
+     * Update notices need the notification permission on Android 13+. Ask once, and never in the very
+     * first session (onboarding already asks for enough); the user can change it later in Settings.
+     */
+    private fun askForNotificationsOnce() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || Notifications.canPost(this)) return
+        val prefs = getSharedPreferences("permissions", MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_ASKED_NOTIFICATIONS, false)) return
+        prefs.edit { putBoolean(KEY_ASKED_NOTIFICATIONS, true) }
+        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
     private val vm: MainViewModel by viewModels()
     private lateinit var updates: InAppUpdates
 
@@ -62,6 +91,7 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         updates = InAppUpdates(this)
         handleTabIntent(intent)
+        if (savedInstanceState == null) handleUpdateIntent(intent)
 
         setContent {
             val settings by vm.settings.collectAsStateWithLifecycle()
@@ -86,6 +116,7 @@ class MainActivity : FragmentActivity() {
                 val current = settings ?: return@GlintboxTheme
                 // Decide the start screen once; later settings changes must not rebuild the graph.
                 val onboardingDone = remember { current.onboardingDone }
+                LaunchedEffect(onboardingDone) { if (onboardingDone) askForNotificationsOnce() }
                 GlintboxNavHost(
                     vm = vm,
                     onboardingDone = onboardingDone,
@@ -98,5 +129,6 @@ class MainActivity : FragmentActivity() {
 
     private companion object {
         const val RELOCK_AFTER_MS = 30_000L
+        const val KEY_ASKED_NOTIFICATIONS = "asked_notifications"
     }
 }

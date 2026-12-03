@@ -365,4 +365,7 @@
         <item quantity="other">%1$d క్లిప్‌లు</item>
     </plurals>
     <string name="sticker_cutout_not_ready">కటౌట్ టూల్ సిద్ధమవుతోంది. ఒక నిమిషం తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="notif_channel_updates">యాప్ అప్‌డేట్‌లు</string>
+    <string name="notif_update_title">Glintbox కొత్త వెర్షన్ వచ్చేసింది</string>
+    <string name="notif_update_text">అప్‌డేట్ చేయడానికి నొక్కండి. కొన్ని క్షణాలే పడుతుంది.</string>
 </resources>

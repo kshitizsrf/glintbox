@@ -8,37 +8,27 @@
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="108"
-                android:endY="108"
                 android:startX="0"
                 android:startY="0"
+                android:endX="98"
+                android:endY="120"
                 android:type="linear">
-                <item
-                    android:color="#FF5B21B6"
-                    android:offset="0" />
-                <item
-                    android:color="#FFC026D3"
-                    android:offset="0.55" />
-                <item
-                    android:color="#FFF43F5E"
-                    android:offset="1" />
+                <item android:color="#FF8B5CFF" android:offset="0" />
+                <item android:color="#FF5E2FDB" android:offset="0.62" />
+                <item android:color="#FFC23B9A" android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>
-    <!-- Soft aurora glow -->
-    <path android:pathData="M28,24m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0">
+    <!-- Soft light from the top-left -->
+    <path android:pathData="M22,8m-46,0a46,46 0,1 1,92 0a46,46 0,1 1,-92 0">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:centerX="28"
-                android:centerY="24"
-                android:gradientRadius="40"
+                android:centerX="22"
+                android:centerY="8"
+                android:gradientRadius="46"
                 android:type="radial">
-                <item
-                    android:color="#5522D3EE"
-                    android:offset="0" />
-                <item
-                    android:color="#0022D3EE"
-                    android:offset="1" />
+                <item android:color="#30FFFFFF" android:offset="0" />
+                <item android:color="#00FFFFFF" android:offset="1" />
             </gradient>
         </aapt:attr>
     </path>

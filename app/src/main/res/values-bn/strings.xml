@@ -365,4 +365,7 @@
         <item quantity="other">%1$dটি ক্লিপ</item>
     </plurals>
     <string name="sticker_cutout_not_ready">কাটআউট টুল তৈরি হচ্ছে। এক মিনিট পরে আবার চেষ্টা করুন।</string>
+    <string name="notif_channel_updates">অ্যাপ আপডেট</string>
+    <string name="notif_update_title">Glintbox-এর নতুন ভার্সন এসেছে</string>
+    <string name="notif_update_text">আপডেট করতে ট্যাপ করুন। মাত্র কয়েক মুহূর্ত লাগবে।</string>
 </resources>

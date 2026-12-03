@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -162,7 +163,10 @@ private fun WelcomePage() {
     }
 }
 
-/** The launcher icon, drawn from its two adaptive-icon layers (painterResource can't load mipmaps). */
+/**
+ * The launcher icon, drawn from its two adaptive-icon layers (painterResource can't load mipmaps).
+ * Launchers show only the middle 72 of the 108dp layers, so zoom by 1.5 to frame it the same way.
+ */
 @Composable
 private fun AppIcon(size: Dp) {
     Box(
@@ -170,8 +174,9 @@ private fun AppIcon(size: Dp) {
             .size(size)
             .clip(RoundedCornerShape(size * 0.28f)),
     ) {
-        Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-        Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+        val launcherFraming = Modifier.matchParentSize().graphicsLayer { scaleX = 1.5f; scaleY = 1.5f }
+        Image(painterResource(R.drawable.ic_launcher_background), null, launcherFraming, contentScale = ContentScale.Crop)
+        Image(painterResource(R.drawable.ic_launcher_foreground), null, launcherFraming, contentScale = ContentScale.Crop)
     }
 }
 

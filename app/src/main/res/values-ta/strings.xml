@@ -365,4 +365,7 @@
         <item quantity="other">%1$d கிளிப்கள்</item>
     </plurals>
     <string name="sticker_cutout_not_ready">கட்அவுட் கருவி தயாராகிறது. ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்.</string>
+    <string name="notif_channel_updates">ஆப் அப்டேட்கள்</string>
+    <string name="notif_update_title">Glintbox-இன் புதிய பதிப்பு வந்துவிட்டது</string>
+    <string name="notif_update_text">அப்டேட் செய்ய தட்டவும். சில நொடிகளே ஆகும்.</string>
 </resources>
