@@ -92,6 +92,8 @@ import androidx.compose.material.icons.rounded.Crop169
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Splitscreen
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VideoSettings
 import com.glintbox.app.ui.components.successColors
 import com.glintbox.app.util.Intents
 import com.glintbox.app.util.hoursUntilExpiry
@@ -250,9 +252,11 @@ fun ViewerScreen(
                             },
                         )
                         if (current.isVideo) {
+                            item(R.string.tool_video_edit, Icons.Rounded.VideoSettings) { onTool(ToolLaunch.VideoEdit(uri)) }
                             item(R.string.tool_split, Icons.Rounded.Splitscreen) { onTool(ToolLaunch.Split(uri)) }
                             item(R.string.tool_audio, Icons.Rounded.AudioFile) { onTool(ToolLaunch.Audio(uri)) }
                         } else {
+                            item(R.string.tool_photo_edit, Icons.Rounded.Tune) { onTool(ToolLaunch.PhotoEdit(uri)) }
                             item(R.string.tool_fit, Icons.Rounded.Crop169) { onTool(ToolLaunch.Fit(uri)) }
                             item(R.string.tool_sticker, Icons.Rounded.EmojiEmotions) { onTool(ToolLaunch.Sticker(uri)) }
                         }

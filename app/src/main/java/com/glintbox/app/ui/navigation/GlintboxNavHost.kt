@@ -50,6 +50,9 @@ import com.glintbox.app.ui.tools.StorageScreen
 import com.glintbox.app.ui.tools.SupportScreen
 import com.glintbox.app.ui.tools.TextStatusScreen
 import com.glintbox.app.ui.tools.ToolLaunch
+import com.glintbox.app.ui.tools.PhotoEditorScreen
+import com.glintbox.app.ui.tools.StatusMixerScreen
+import com.glintbox.app.ui.tools.VideoEditorScreen
 import androidx.core.net.toUri
 import com.glintbox.app.ui.viewer.ViewerScreen
 
@@ -135,6 +138,15 @@ fun GlintboxNavHost(
             composable<StickerRoute> { entry ->
                 StickerScreen(vm, entry.toRoute<StickerRoute>().uri, onBack = { navController.popBackStack() })
             }
+            composable<MixerRoute> { entry ->
+                StatusMixerScreen(vm, entry.toRoute<MixerRoute>().uris, onBack = { navController.popBackStack() })
+            }
+            composable<PhotoEditRoute> { entry ->
+                PhotoEditorScreen(vm, entry.toRoute<PhotoEditRoute>().uri, onBack = { navController.popBackStack() })
+            }
+            composable<VideoEditRoute> { entry ->
+                VideoEditorScreen(vm, entry.toRoute<VideoEditRoute>().uri, onBack = { navController.popBackStack() })
+            }
             composable<SupportRoute> { SupportScreen(vm, onBack = { navController.popBackStack() }) }
             composable<StorageRoute> { StorageScreen(vm, onBack = { navController.popBackStack() }) }
             composable<TrashRoute> { TrashScreen(vm = vm, onBack = { navController.popBackStack() }) }
@@ -187,4 +199,7 @@ private fun ToolLaunch.toRoute(): Any = when (this) {
     is ToolLaunch.Sticker -> StickerRoute(uri)
     is ToolLaunch.Audio -> QuickToolRoute(QuickTool.AUDIO.name, uri)
     is ToolLaunch.Fit -> QuickToolRoute(QuickTool.FIT.name, uri)
+    is ToolLaunch.Mixer -> MixerRoute(uris)
+    is ToolLaunch.PhotoEdit -> PhotoEditRoute(uri)
+    is ToolLaunch.VideoEdit -> VideoEditRoute(uri)
 }

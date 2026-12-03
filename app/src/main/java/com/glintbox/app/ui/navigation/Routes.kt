@@ -44,3 +44,12 @@ data object SupportRoute
 
 @Serializable
 data object StorageRoute
+
+@Serializable
+data class MixerRoute(val uris: List<String>)
+
+@Serializable
+data class PhotoEditRoute(val uri: String)
+
+@Serializable
+data class VideoEditRoute(val uri: String)

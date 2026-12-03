@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import kotlinx.coroutines.delay
 import com.glintbox.app.R
 import com.glintbox.app.media.MediaTools
 import com.glintbox.app.media.StickerShape
@@ -214,10 +215,19 @@ private fun StickerEditor(uri: Uri, onCancel: () -> Unit, onAdd: (Bitmap) -> Uni
     // The person cut-out runs once per photo; until it finishes the preview shows a spinner.
     var cutout by remember { mutableStateOf<Bitmap?>(null) }
     var cutoutDone by remember { mutableStateOf(false) }
+    var notReady by remember { mutableStateOf(false) }
     LaunchedEffect(source) {
         val s = source ?: return@LaunchedEffect
-        cutout = MediaTools.removeBackground(s)
-        cutoutDone = true
+        // First use downloads the model through Play services; keep retrying quietly for ~2 min
+        // so the cut-out appears on its own instead of asking the user to pick the photo again.
+        repeat(30) { attempt ->
+            if (attempt > 0) delay(4_000)
+            when (val r = MediaTools.removeBackground(context, s)) {
+                is MediaTools.Cutout.Done -> { cutout = r.bitmap; notReady = false; cutoutDone = true; return@LaunchedEffect }
+                MediaTools.Cutout.NothingFound -> { notReady = false; cutoutDone = true; return@LaunchedEffect }
+                MediaTools.Cutout.NotReady -> { notReady = true; cutoutDone = true }
+            }
+        }
     }
     val noPerson = cutoutDone && cutout == null
     val useCutout = cutoutOn && cutout != null
@@ -271,7 +281,13 @@ private fun StickerEditor(uri: Uri, onCancel: () -> Unit, onAdd: (Bitmap) -> Uni
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.sticker_remove_bg), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        stringResource(if (noPerson) R.string.sticker_no_person else R.string.sticker_remove_bg_desc),
+                        stringResource(
+                            when {
+                                notReady -> R.string.sticker_cutout_not_ready
+                                noPerson -> R.string.sticker_no_person
+                                else -> R.string.sticker_remove_bg_desc
+                            },
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

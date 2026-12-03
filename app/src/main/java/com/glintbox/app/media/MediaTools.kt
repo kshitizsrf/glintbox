@@ -10,7 +10,6 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
@@ -31,9 +30,11 @@ import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
 import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.Segmentation
-import com.google.mlkit.vision.segmentation.SegmentationMask
-import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
+import com.google.android.gms.common.moduleinstall.ModuleInstall
+import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
+import com.google.mlkit.common.MlKitException
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -282,40 +283,47 @@ object MediaTools {
 
     // --------------------------------------------------------------- stickers
 
-    /** Cuts the person out of a photo with ML Kit's on-device selfie model. Null if no person is found. */
-    suspend fun removeBackground(bitmap: Bitmap): Bitmap? = withContext(Dispatchers.Default) {
-        val segmenter = Segmentation.getClient(
-            SelfieSegmenterOptions.Builder()
-                .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
-                .build(),
+    /** Result of a background cut-out attempt. */
+    sealed interface Cutout {
+        data class Done(val bitmap: Bitmap) : Cutout
+
+        /** Nothing stands out from the background. */
+        data object NothingFound : Cutout
+
+        /** Google Play Services is still fetching the model (first use only). */
+        data object NotReady : Cutout
+    }
+
+    /**
+     * Cuts the main subject (person, pet, object) out of a photo with ML Kit subject segmentation.
+     * The model runs on the phone inside Google Play Services; nothing is uploaded.
+     */
+    suspend fun removeBackground(context: Context, bitmap: Bitmap): Cutout = withContext(Dispatchers.Default) {
+        val segmenter = SubjectSegmentation.getClient(
+            SubjectSegmenterOptions.Builder().enableForegroundBitmap().build(),
         )
         try {
-            val mask = suspendCancellableCoroutine<SegmentationMask?> { cont ->
+            val result = suspendCancellableCoroutine<Result<Bitmap?>> { cont ->
                 segmenter.process(InputImage.fromBitmap(bitmap, 0))
-                    .addOnSuccessListener { if (cont.isActive) cont.resume(it) }
-                    .addOnFailureListener { if (cont.isActive) cont.resume(null) }
-            } ?: return@withContext null
-            val buffer = mask.buffer.apply { rewind() }
-            val mw = mask.width
-            val mh = mask.height
-            // Confidence -> alpha at the mask's (small) size, with a soft edge between 0.35 and 0.65.
-            val alphas = IntArray(mw * mh)
-            var kept = 0
-            for (i in alphas.indices) {
-                val a = (((buffer.float - 0.35f) / 0.3f).coerceIn(0f, 1f) * 255).toInt()
-                if (a > 0) kept++
-                alphas[i] = a shl 24
+                    .addOnSuccessListener { if (cont.isActive) cont.resume(Result.success(it.foregroundBitmap)) }
+                    .addOnFailureListener { if (cont.isActive) cont.resume(Result.failure(it)) }
             }
-            if (kept < alphas.size / 50) return@withContext null
-            // Scale the mask up to the photo (smoothly), then use it to cut the full-resolution photo.
-            val smallMask = Bitmap.createBitmap(alphas, mw, mh, Bitmap.Config.ARGB_8888)
-            val fullMask = Bitmap.createScaledBitmap(smallMask, bitmap.width, bitmap.height, true)
-            val out = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
-            Canvas(out).apply {
-                drawBitmap(bitmap, 0f, 0f, null)
-                drawBitmap(fullMask, 0f, 0f, Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) })
-            }
-            out
+            result.fold(
+                onSuccess = { fg ->
+                    if (fg == null || opaqueBounds(fg) == null) Cutout.NothingFound else Cutout.Done(fg)
+                },
+                onFailure = { e ->
+                    if (e is MlKitException && e.errorCode == MlKitException.UNAVAILABLE) {
+                        // Ask Play Services to fetch it now; the next try will work.
+                        ModuleInstall.getClient(context).installModules(
+                            ModuleInstallRequest.newBuilder().addApi(segmenter).build(),
+                        )
+                        Cutout.NotReady
+                    } else {
+                        Cutout.NothingFound
+                    }
+                },
+            )
         } finally {
             segmenter.close()
         }

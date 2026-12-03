@@ -50,5 +50,6 @@
 # segmenter then fails to start (NPE in SegmenterImpl.<init>). Keep ML Kit and its internal classes intact.
 -keep class com.google.mlkit.** { *; }
 -keep class com.google.android.gms.internal.mlkit_vision_** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_subject_segmentation.** { *; }
 -keep class com.google.android.gms.internal.mlkit_common.** { *; }
 -keep class com.google.firebase.components.** { *; }

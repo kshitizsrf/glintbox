@@ -118,7 +118,7 @@ dependencies {
     implementation(libs.androidx.fragment)
     implementation(libs.androidx.biometric)
     implementation(libs.billing.ktx)
-    implementation(libs.mlkit.segmentation.selfie)
+    implementation(libs.mlkit.subject.segmentation)
     implementation(libs.play.review.ktx)
     implementation(libs.play.app.update.ktx)
 

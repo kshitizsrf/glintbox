@@ -32,7 +32,10 @@ import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.Crop169
 import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.EmojiEmotions
+import androidx.compose.material.icons.rounded.MovieFilter
 import androidx.compose.material.icons.rounded.Splitscreen
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VideoSettings
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +61,9 @@ sealed interface ToolLaunch {
     data class Split(val uri: String) : ToolLaunch
     data class Trim(val uri: String) : ToolLaunch
     data object Stickers : ToolLaunch
+    data class Mixer(val uris: List<String>) : ToolLaunch
+    data class PhotoEdit(val uri: String) : ToolLaunch
+    data class VideoEdit(val uri: String) : ToolLaunch
 
     /** Sticker maker opened straight on one photo (from the viewer). */
     data class Sticker(val uri: String) : ToolLaunch
@@ -91,11 +97,24 @@ fun ToolsTab(onLaunch: (ToolLaunch) -> Unit) {
     val photosForCollage = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(6)) { uris ->
         if (uris.isNotEmpty()) onLaunch(ToolLaunch.Collage(uris.map { it.toString() }))
     }
+    val clipsForMixer = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(12)) { uris ->
+        if (uris.isNotEmpty()) onLaunch(ToolLaunch.Mixer(uris.map { it.toString() }))
+    }
+    val photoForEdit = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let { onLaunch(ToolLaunch.PhotoEdit(it.toString())) }
+    }
+    val videoForEdit = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let { onLaunch(ToolLaunch.VideoEdit(it.toString())) }
+    }
+    val both = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)
     val videos = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)
     val images = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
 
     val tools = listOf(
         Tool(Icons.Rounded.TextFields, R.string.tool_text, R.string.tool_text_desc, Color(0xFF7C4DFF)) { onLaunch(ToolLaunch.TextStatus) },
+        Tool(Icons.Rounded.MovieFilter, R.string.tool_mixer, R.string.tool_mixer_desc, Color(0xFF0097A7)) { clipsForMixer.launch(both) },
+        Tool(Icons.Rounded.Tune, R.string.tool_photo_edit, R.string.tool_photo_edit_desc, Color(0xFF43A047)) { photoForEdit.launch(images) },
+        Tool(Icons.Rounded.VideoSettings, R.string.tool_video_edit, R.string.tool_video_edit_desc, Color(0xFF3949AB)) { videoForEdit.launch(videos) },
         Tool(Icons.Rounded.Splitscreen, R.string.tool_split, R.string.tool_split_desc, Color(0xFF1E88E5)) { videoForSplit.launch(videos) },
         Tool(Icons.Rounded.EmojiEmotions, R.string.tool_sticker, R.string.tool_sticker_desc, Color(0xFFF4511E)) { onLaunch(ToolLaunch.Stickers) },
         Tool(Icons.Rounded.Dashboard, R.string.tool_collage, R.string.tool_collage_desc, Color(0xFFD81B60)) { photosForCollage.launch(images) },
@@ -123,9 +142,11 @@ fun ToolsTab(onLaunch: (ToolLaunch) -> Unit) {
                 )
             }
         }
-        // The first tool is the most used one; it gets a full-width card so the grid stays even.
-        item(key = tools.first().title, span = { GridItemSpan(maxLineSpan) }) { ToolCard(tools.first(), wide = true) }
-        items(tools.drop(1), key = { it.title }) { tool -> ToolCard(tool) }
+        // The two most used tools get full-width cards; the rest sit two to a row.
+        tools.take(2).forEach { tool ->
+            item(key = tool.title, span = { GridItemSpan(maxLineSpan) }) { ToolCard(tool, wide = true) }
+        }
+        items(tools.drop(2), key = { it.title }) { tool -> ToolCard(tool) }
     }
 }
 
